@@ -2,7 +2,7 @@
 const today = new Date();
 ---
 
-<footer>
+<!-- <footer>
 	&copy; {today.getFullYear()} Your name here. All rights reserved.
 	<div class="social-links">
 		<a href="https://m.webtoo.ls/@astro" target="_blank">
@@ -59,4 +59,323 @@ const today = new Date();
 	.social-links a:hover {
 		color: rgb(var(--gray-dark));
 	}
-</style>
+</style> -->
+<footer class="footer">
+  <div class="footer_container container">
+    <div class="footer_grid grid v-center g-1-tab">
+      <div class="footer_lgpd-area or-2-tab ta-center-tab">
+        <ul class="footer_lgpd-list">
+          <li class="footer_lgpd-item">
+            <a
+              href="politica-de-privacidade"
+              title="Política de Privacidade"
+              target="_blank"
+              class="footer_lgpd-link tr-5s">Política de Privacidade</a
+            >
+          </li>
+          <li class="footer_lgpd-item">
+            <a
+              href="politica-de-cookies"
+              title="Política de Cookies"
+              target="_blank"
+              class="footer_lgpd-link tr-5s">Política de Cookies</a
+            >
+          </li>
+        </ul>
+      </div>
+      <div class="footer_copyright-area or-1-tab ta-center">
+        <p class="footer_copyright-title f-2">
+          Copyright &copy; Débis Candido,
+          {today.getFullYear()}
+          - CNPJ: 43.715.422/0001-56
+        </p>
+        <small class="footer_copyright-disclaimer lh-sm"
+          >O site Débis Candido segue todas as normas da Lei Geral de Proteção
+          de Dados Pessoais (LGPD), Lei n° 13.709/2018 para proteger os dados,
+          direitos fundamentais de liberdade e privacidade dos usuários da
+          internet.</small
+        >
+      </div>
+      <div class="footer_author-area or-3-tab ta-right ta-center-tab">
+        <a href="https://www.tweb.com.br/" title="Site Tweb" target="_blank">
+          <p class="footer_author-text">
+            Desenvolvido por
+            <img
+              src="/public/svg/tweb.svg"
+              alt="Logo da tWeb Marketing de Performance"
+              title="Logo da tWeb Marketing de Performance"
+              width="55"
+              height="19"
+              loading="lazy"
+              class="footer_author-logo"
+            />
+          </p>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div
+  class="iframe-lightbox p-fix abs-0 box v-center center w-100"
+  style="display: none"
+>
+  <div class="iframe-lightbox_overlay p-fix abs-0"></div>
+  <div class="iframe-lightbox_holder p-rel">
+    <button type="button" class="iframe-lightbox_close p-rel d-block"></button>
+    <div class="iframe-lightbox_responsive-embed p-rel w-100"></div>
+  </div>
+</div>
+<div
+  class="img-lightbox p-fix abs-0 box v-center center w-100"
+  style="display: none"
+>
+  <div class="img-lightbox_overlay p-fix abs-0"></div>
+  <div class="img-lightbox_holder p-rel">
+    <button type="button" class="img-lightbox_close p-rel d-block"></button>
+    <div class="img-lightbox_nav-area">
+      <button type="button" class="img-lightbox_prev p-abs tr-5s">
+        <img
+          src="/public/svg/esquerda.svg"
+          alt="Esquerda"
+          title="Esquerda"
+          width="24"
+          height="24"
+          class="img-lightbox_nav-icon"
+          onLoad="SVGInject(this)"
+        />
+      </button>
+      <button type="button" class="img-lightbox_next p-abs tr-5s">
+        <img
+          src="/public/svg/direita.svg"
+          alt="Direita"
+          title="Direita"
+          width="24"
+          height="24"
+          class="img-lightbox_nav-icon"
+          onLoad="SVGInject(this)"
+        />
+      </button>
+    </div>
+  </div>
+</div>
+<a
+  href="https://forms.gle/N77SNtLXACgnPrM5A"
+  title="Form Contato Debis Candido"
+  class="fixed-whatsapp p-fix box v-center center tr-5s"
+  target="_blank"
+>
+  <img
+    src="/public/svg/whatsapp.svg"
+    alt="WhatsApp"
+    title="WhatsApp"
+    width="35"
+    height="35"
+    class="fixed-whatsapp_icon p-rel"
+    onload="SVGInject(this)"
+  />
+</a>
+<div
+  class="modal p-fix abs-0 w-100 h-100 ta-center"
+  id="modal"
+  style="display: none"
+>
+  <div class="modal_overlay p-fix abs-0 w-100 h-100"></div>
+  <div class="modal_holder p-rel ta-left">
+    <div class="modal_box">
+      <div class="modal_header box">
+        <div class="modal_header-icon-area">
+          <img
+            src="/public/svg/whatsapp.svg"
+            alt="Logo do WhatsApp"
+            title="Logo do WhatsApp"
+            width="55"
+            height="55"
+            class="modal_header-icon"
+            onload="SVGInject(this)"
+          />
+        </div>
+        <div class="modal_header-title-area">
+          <div class="modal_header-title c-white f-2">
+            Fale Conosco via WhatsApp
+          </div>
+          <div class="modal_header-description c-white f-1">
+            Retornaremos sua solicitação em breve.
+          </div>
+        </div>
+        <div class="modal_close-area">
+          <button type="button" class="modal_close p-rel tr-5s"></button>
+        </div>
+      </div>
+      <div class="modal_body">
+        <form
+          id="form_modal"
+          class="form modal_form"
+          enctype="multipart/form-data"
+          action="enviaModalWhatsapp.php"
+        >
+          <div class="form_field-area">
+            <input
+              type="text"
+              name="modal_name"
+              id="modal_name"
+              class="form_field form_input"
+              required
+            />
+            <label for="modal_name" class="form_label">Seu nome</label>
+            <img
+              src="/public/svg/nome.svg"
+              alt="Nome"
+              title="Nome"
+              width="16"
+              height="16"
+              class="form_icon"
+              onload="SVGInject(this)"
+            />
+          </div>
+          <div class="form_field-area">
+            <input
+              type="text"
+              name="modal_mail"
+              id="modal_mail"
+              class="form_field form_input"
+              required
+            />
+            <label for="modal_mail" class="form_label">Seu e-mail</label>
+            <img
+              src="/public/svg/email.svg"
+              alt="E-mail"
+              title="E-mail"
+              width="16"
+              height="16"
+              class="form_icon"
+              onload="SVGInject(this)"
+            />
+          </div>
+          <div class="form_field-area">
+            <input
+              type="text"
+              name="modal_phone"
+              id="modal_phone"
+              class="form_field form_input form_mask-phone"
+              required
+            />
+            <label for="modal_phone" class="form_label">Seu telefone</label>
+            <img
+              src="/public/svg/telefone.svg"
+              alt="Telefone"
+              title="Telefone"
+              width="16"
+              height="16"
+              class="form_icon"
+              onload="SVGInject(this)"
+            />
+          </div>
+          <div class="form_field-area">
+            <textarea
+              name="modal_msg"
+              id="modal_msg"
+              class="form_field form_textarea"
+              required></textarea>
+            <label for="modal_msg" class="form_label"
+              >Qual é a sua necessidade?</label
+            >
+            <img
+              src="/public/svg/mensagem.svg"
+              alt="Mensagem"
+              title="Mensagem"
+              width="16"
+              height="16"
+              class="form_icon"
+              onload="SVGInject(this)"
+            />
+          </div>
+          <div class="form_field-area">
+            <small class="form_lgpd-txt"
+              >Para estar de acordo com a Lei Geral de Proteção de Dados
+              Pessoais (LGPD), você nos autoriza a contatá-lo por WhatsApp, SMS,
+              ligações e e-mail seguindo nossa
+              <a
+                href="politica-de-privacidade"
+                title="Política de Privacidade"
+                target="_blank"
+                class="form_lgpd-link">política de privacidade</a
+              >? Você pode cancelar essa autorização quando desejar.</small
+            >
+            <div class="form_checkbox-box box v-center">
+              <input
+                type="checkbox"
+                id="modal_lgpd-accept"
+                name="modal_lgpd-accept"
+                value="Aceito"
+                class="form_lgpd-checkbox"
+              />
+              <label for="modal_lgpd-accept" class="form_lgpd-label"
+                >Sim, eu aceito.</label
+              >
+            </div>
+          </div>
+          <input type="hidden" id="referencia" name="referencia" />
+          <input type="hidden" id="utm_source" name="utm_source" />
+          <input type="hidden" id="utm_medium" name="utm_medium" />
+          <input type="hidden" id="utm_campaign" name="utm_campaign" />
+          <input type="hidden" id="utm_term" name="utm_term" />
+          <input type="hidden" id="utm_content" name="utm_content" />
+          <input type="hidden" id="scoring" name="scoring" />
+          <input type="hidden" id="pagina" name="pagina" />
+          <div class="form_field-area">
+            <button
+              type="submit"
+              name="modal_submit"
+              id="modal_submit"
+              class="form_btn btn wpp"
+              disabled
+            >
+              Enviar solicitação
+            </button>
+          </div>
+        </form>
+        <div id="alerta_whats_modal"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="warning p-fix mx-auto" id="privacy-warning" style="display: none">
+  <div class="warning_container container">
+    <div class="warning_box box v-center beetween">
+      <div class="warning_text-area w-100-mob ta-center-mob">
+        <p class="warning_text d-block lh-sm">
+          Utilizamos
+          <a
+            href="politica-de-cookies"
+            title="Política de Cookies"
+            target="_blank"
+            class="warning_link f-2 tr-5s">Cookies Essenciais</a
+          >
+          e tecnologias semelhantes de acordo com a nossa
+          <a
+            href="politica-de-privacidade"
+            title="Política de Privacidade"
+            target="_blank"
+            class="warning_link f-2 tr-5s">Política de Privacidade</a
+          >
+          e, ao continuar navegando, você concorda com estas condições.
+        </p>
+      </div>
+      <div class="warning_button-area ta-center-mob">
+        <button
+          type="button"
+          class="warning_button d-block w-100 f-2 tr-5s"
+          id="privacy-close"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline type="jslazy" src="/public/js/swiper.js"></script>
+<script is:inline type="jslazy" src="/public/js/main.js"></script>
+<!-- Scripts players -->
+<script is:inline src="/public/js/music-list.js"></script>
+<script is:inline src="/public/js/script.js"></script>

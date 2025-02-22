@@ -1,8 +1,53 @@
-<nav class="nav w-100">
+---
+interface NavProps {
+	isColorLogo: boolean;
+}
+
+const { isColorLogo } = Astro.props;
+---
+<nav class="nav resp w-100 ">
   <div class="nav_container container box v-center beetween">
     <a href="/" title="Home" class="nav_logo-link d-block">
       <span class="logo_bg_area"></span>
+      <!-- <img
+        src="img/horizontal-outline-branco.png"
+        alt="Debis Candido"
+        title="Debis Candido"
+        width="300"
+        height="132"
+        class="nav_logo d-block white_nav_logo"
+      />
       <img
+        src="img/logo.png"
+        alt="Debis Candido"
+        title="Debis Candido"
+        width="300"
+        height="132"
+        class="nav_logo d-block color_nav_logo"
+        style="display: none"
+        loading="lazy"
+      /> -->
+    {isColorLogo ? (
+        <img
+            src="img/logo.png"
+            alt="Debis Candido"
+            title="Debis Candido"
+            width="300"
+            height="132"
+            class="nav_logo d-block color_nav_logo"
+            loading="lazy"
+        />
+        <img
+        src="img/horizontal-outline-branco.png"
+        alt="Debis Candido"
+        title="Debis Candido"
+        width="300"
+        height="132"
+        class="nav_logo d-block white_nav_logo"
+        style="display: none;"
+      />
+    ) : (
+    <img
         src="img/horizontal-outline-branco.png"
         alt="Debis Candido"
         title="Debis Candido"
@@ -20,6 +65,7 @@
         style="display: none"
         loading="lazy"
       />
+    )}
     </a>
     <ul class="nav_menu-list box center">
       <li class="nav_menu-item">
