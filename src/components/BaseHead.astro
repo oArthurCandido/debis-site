@@ -1,18 +1,18 @@
 ---
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
-import '../styles/global.css';
-import { SITE_TITLE } from '../consts';
+import "../styles/global.css";
+import { SITE_TITLE } from "../consts";
 
 interface Props {
-	title: string;
-	description: string;
-	image?: string;
+  title: string;
+  description: string;
+  image?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
+const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
 ---
 
 <!-- Global Metadata -->
@@ -21,16 +21,28 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
-	rel="alternate"
-	type="application/rss+xml"
-	title={SITE_TITLE}
-	href={new URL('rss.xml', Astro.site)}
+  rel="alternate"
+  type="application/rss+xml"
+  title={SITE_TITLE}
+  href={new URL("rss.xml", Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Font preloads -->
-<link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
-<link rel="preload" href="/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin />
+<link
+  rel="preload"
+  href="/fonts/atkinson-regular.woff"
+  as="font"
+  type="font/woff"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/atkinson-bold.woff"
+  as="font"
+  type="font/woff"
+  crossorigin
+/>
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
@@ -53,3 +65,246 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<meta charset="UTF-8" />
+<title>Débis Candido - Locutora Publicitária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="language" content="pt-BR" />
+<meta name="description" content="Locução comercial e publicitária." />
+<meta
+  name="keywords"
+  content="locutora publicitária, locução profissional, locutora ,Locutora Online, locutora comercial"
+/>
+<meta name="revisit-after" content="7 days" />
+<meta name="application-name" content="Débis Candido" />
+<meta name="author" content="tWeb Marketing de Performance" />
+<meta name="publisher" content="tWeb Marketing de Performance" />
+<meta name="audience" content="all" />
+<meta name="rating" content="general" />
+<meta name="distribution" content="global" />
+<meta
+  name="copyright"
+  content="Copyright (c) <?= date('Y') ?>, Débis Candido. Todos os direitos reservados."
+/>
+<meta name="robots" content="index, follow" />
+<meta name="msapplication-TileColor" content="#ffffff" />
+<meta name="msapplication-TileImage" content="ms-icon-144x144.png" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@debiscandido" />
+<meta name="twitter:title" content="Débis Candido" />
+<meta name="twitter:description" content="Locutora Comercial e Publicitária" />
+<meta name="twitter:image" content="img/logo.jpg" />
+<meta property="og:title" content="Débis Candido" />
+<meta property="og:site_name" content="Débis Candido" />
+<meta property="og:url" content="https://lp.debiscandido.com.br" />
+<meta property="og:description" content="Locutora Comercial e Publicitária" />
+<meta property="og:image" content="img/logo.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<link rel="canonical" href="https://www.lp.debiscandido.com.br" />
+<link
+  rel="alternate"
+  href="https://www.lp.debiscandido.com.br"
+  hreflang="pt-BR"
+/>
+<link rel="shortcut icon" href="favicon/favicon.ico" type="image/x-icon" />
+<link
+  rel="apple-touch-icon"
+  sizes="57x57"
+  href="favicon/apple-icon-57x57.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="60x60"
+  href="favicon/apple-icon-60x60.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="72x72"
+  href="favicon/apple-icon-72x72.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="76x76"
+  href="favicon/apple-icon-76x76.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="114x114"
+  href="favicon/apple-icon-114x114.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="120x120"
+  href="favicon/apple-icon-120x120.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="144x144"
+  href="favicon/apple-icon-144x144.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="152x152"
+  href="favicon/apple-icon-152x152.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="180x180"
+  href="favicon/apple-icon-180x180.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="192x192"
+  href="favicon/android-icon-192x192.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="32x32"
+  href="favicon/favicon-32x32.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="96x96"
+  href="favicon/favicon-96x96.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="16x16"
+  href="favicon/favicon-16x16.png"
+/>
+<link rel="manifest" href="favicon/manifest.json" />
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org/",
+    "@type": "LocalBusiness",
+    "name": "Débis Candido",
+    "description": "Locutora Publicitária",
+    "image": "img/logo.jpg",
+    "telephone": "5511994406872",
+    "email": "debiscandido@gmail.com",
+    "url": "https://www.debiscandido.com.br",
+    "priceRange": "$$$",
+    "currenciesAccepted": "BRL",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua José Bonani, SN",
+      "addressLocality": "Taubaté",
+      "addressRegion": "Bel Recanto",
+      "postalCode": "12031260",
+      "addressCountry": "Brazil"
+    },
+    "sameAs": ["https://www.instagram.com/debiscandido"]
+  }
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var e = Array.prototype.slice.call(
+        document.querySelectorAll('script[type="jslazy"]')
+      ),
+      t = !1;
+
+    function n() {
+      t ||
+        ((t = !0),
+        e.forEach(function (e) {
+          var t = document.createElement("script");
+          Array.prototype.slice.call(e.attributes).forEach(function (e) {
+            "type" !== e.name && t.setAttribute(e.name, e.value);
+          }),
+            e.parentNode.replaceChild(t, e);
+        }));
+    }
+    document.addEventListener("keydown", n, {
+      once: !0,
+    }),
+      document.addEventListener("mouseover", n, {
+        once: !0,
+      }),
+      document.addEventListener("touchmove", n, {
+        once: !0,
+      }),
+      document.addEventListener("touchstart", n, {
+        once: !0,
+      });
+  });
+</script>
+<style>
+  #content {
+    display: none;
+  }
+
+  .spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    background-color: #ffffff;
+  }
+
+  .spinner {
+    border: 5px solid #7a0063;
+    border-top: 5px solid #d60b4a;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 2s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+</style>
+<script>
+  window.onload = function () {
+    setTimeout(function () {
+      (document.querySelector(".spinner-container").style.display = "none"),
+        (document.querySelector("#content").style.display = "block");
+    }, 100);
+  };
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js"></script>
+<script is:inline src="/js/svg-inject.js"></script>
+<link
+  rel="preload"
+  href="css/style.css"
+  as="style"
+  onload="this.onload=null;this.rel='stylesheet'"
+/>
+<noscript>
+  <link rel="stylesheet" href="css/style.css" />
+</noscript>
+<link
+  rel="preload"
+  href="css/swiper.css"
+  as="style"
+  onload="this.onload=null;this.rel='stylesheet'"
+/>
+<noscript>
+  <link rel="stylesheet" href="css/swiper.css" />
+</noscript>
+
+<!-- Import de font -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+  rel="stylesheet"
+/>

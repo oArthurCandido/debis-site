@@ -1,16 +1,17 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import BaseHead from "../components/BaseHead.astro";
+import Nav from "../components/Nav.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 ---
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <!-- <body>
 		<Header />
 		<main>
 			<h1>🧑‍🚀 Hello, Astronaut!</h1>
@@ -46,5 +47,1820 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 			</p>
 		</main>
 		<Footer />
-	</body>
+	</body> -->
+  <body>
+    <div class="spinner-container">
+      <div class="spinner"></div>
+    </div>
+    <main id="content">
+      <!-- <div class="scroll-watcher">oi</div> -->
+      <!-- <nav class="nav w-100">
+        <div class="nav_container container box v-center beetween">
+          <a href="/" title="Home" class="nav_logo-link d-block">
+            <span class="logo_bg_area"></span>
+            <img
+              src="img/horizontal-outline-branco.png"
+              alt="Debis Candido"
+              title="Debis Candido"
+              width="300"
+              height="132"
+              class="nav_logo d-block white_nav_logo"
+            />
+            <img
+              src="img/logo.png"
+              alt="Debis Candido"
+              title="Debis Candido"
+              width="300"
+              height="132"
+              class="nav_logo d-block color_nav_logo"
+              style="display: none"
+              loading="lazy"
+            />
+          </a>
+          <ul class="nav_menu-list box center">
+            <li class="nav_menu-item">
+              <a href="#demo" class="nav_menu_link">Demo</a>
+            </li>
+            <li class="nav_menu-item">
+              <a href="#portfolio" class="nav_menu_link">Jobs</a>
+            </li>
+            <li class="nav_menu-item">
+              <a href="#benefits" class="nav_menu_link">Vantagens</a>
+            </li>
+            <li class="nav_menu-item">
+              <a href="#testimony" class="nav_menu_link">Opinião</a>
+            </li>
+            <li class="nav_menu-item">
+              <a href="#process" class="nav_menu_link">Processo</a>
+            </li>
+            <li class="nav_menu-item">
+              <a href="#about" class="nav_menu_link">Sobre</a>
+            </li>
+            <li class="nav_menu-item">
+              <a href="/blog" class="nav_menu_link">Blog</a>
+            </li>
+            <li class="nav_menu-item">
+              <a
+                href="https://forms.gle/N77SNtLXACgnPrM5A"
+                title="Form de Contato Débis Candido"
+                class="nav_btn d-block tt-upper f-2 tr-5s"
+                target="_blank"
+              >
+                <img
+                  src="svg/whatsapp.svg"
+                  alt="Telefone"
+                  title="Telefone"
+                  width="16"
+                  height="16"
+                  class="nav_btn-icon"
+                  onLoad="SVGInject(this)"
+                />
+                (11) 99440-6872
+              </a>
+            </li>
+          </ul>
+
+          <button
+            type="button"
+            id="nav_hamburguer-menu"
+            aria-labelledby="main-menu"
+            class="nav_hamburguer-menu"
+            title="Abrir Menu"
+            aria-label="Abrir Menu"
+          >
+            <span class="nav_hamburguer-menu-dash menu_dash-one"></span>
+            <span class="nav_hamburguer-menu-dash menu_dash-two"></span>
+            <span class="nav_hamburguer-menu-dash menu_dash-three"></span>
+          </button>
+        </div>
+      </nav> -->
+      <Nav />
+      <header class="hero" id="inicio">
+        <div class="hero_bg-area">
+          <div class="hero_bg-item hero_bg-active">
+            <picture>
+              <source
+                srcset="img/debis-banner-sm.jpg"
+                media="(max-width: 575px)"
+                type="image/jpeg"
+              />
+              <source
+                srcset="img/debis-banner-sm.webp"
+                media="(max-width: 575px)"
+                type="image/webp"
+              />
+              <source
+                srcset="img/debis-banner-lg.jpg"
+                media="(max-width: 1339px)"
+                type="image/jpeg"
+              />
+              <source
+                srcset="img/debis-banner-lg.webp"
+                media="(max-width: 1339px)"
+                type="image/webp"
+              />
+              <source
+                srcset="img/debis-banner.jpg"
+                media="(min-width: 1440px)"
+                type="image/jpeg"
+              />
+              <source
+                srcset="img/debis-banner.webp"
+                media="(min-width: 1440px)"
+                type="image/webp"
+              />
+              <img
+                src="img/debis-banner.jpg"
+                alt="Locutora Publicitária Débis Candido"
+                title="Locutora Publicitária Débis Candid"
+                width="1920"
+                height="865"
+                class="hero_bg-img"
+              />
+            </picture>
+          </div>
+        </div>
+
+        <div class="hero_container container">
+          <div class="hero_txt-area">
+            <h1 class="hero_title">Débis Candido</h1>
+            <h2 class="hero_subtitle">Locução Publicitária</h2>
+
+            <p class="hero_title_text">
+              Especialista em Locução
+              <span class="hero_title_text-highlight">Natural</span> e
+              <span class="hero_title_text-highlight">Conversada</span>
+            </p>
+
+            <a
+              href="https://forms.gle/N77SNtLXACgnPrM5A"
+              title="Form Contato Debis Candido"
+              class="btn hero-btn"
+              target="_blank"
+            >
+              <span class="btn_txt">Já quero meu orçamento</span>
+
+              <span class="btn_icon-area">
+                <img
+                  src="svg/simbolo.svg"
+                  alt="Ícone Debis Candido"
+                  title="Ícone Debis Candido"
+                  width="10"
+                  height="10"
+                  class="btn_icon"
+                  onLoad="SVGInject(this)"
+                />
+              </span>
+            </a>
+
+            <div class="hero_support-area box header-wrapper paused">
+              <audio id="header-audio" src="audio/header.mp3"></audio>
+              <div class="hero_input_box box">
+                <div class="header-play-pause">
+                  <img
+                    class="demo_block-icon"
+                    alt="play button"
+                    src="svg/play-button.svg"
+                  />
+                </div>
+                <!-- <button class="header-play-pause">▶️</button> -->
+                <div class="input_wrapper">
+                  <input
+                    type="range"
+                    value="0"
+                    min="0"
+                    max="100"
+                    step="1"
+                    class="hero_player_input"
+                    aria-label="Progress Bar"
+                  />
+                  <span class="hero-progress-bar"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="demo" class="demo">
+        <div class="demo_container container">
+          <div class="demo_grid grid center">
+            <div class="demo_txt-box">
+              <div class="sec-ttl_center">
+                <h3 class="demo_txt-title h2">Demonstrativo de Voz</h3>
+
+                <p class="demo_txt-subtitle">
+                  Ouvir exemplos práticos pode ajudar a entender como minha voz
+                  pode fortalecer a mensagem do seu projeto. Os demonstrativos
+                  mostram diferentes estilos e tons para uma visão ampla das
+                  possibilidades.
+                </p>
+              </div>
+              <div class="player-section">
+                <div class="player-wrapper">
+                  <div class="top-bar">
+                    <span>Tocando Agora</span>
+                  </div>
+                  <div class="img-area">
+                    <img
+                      src="./img/microfone.JPG"
+                      alt="audio thumb"
+                      title="audio thumb"
+                      width="300"
+                      height="150"
+                    />
+                  </div>
+                  <div class="song-details">
+                    <p class="name"></p>
+                    <p class="artist"></p>
+                  </div>
+                  <div class="progress-area">
+                    <div class="progress-bar"></div>
+                    <div class="timer">
+                      <span class="current">0:00</span>
+                      <span class="duration"></span>
+                    </div>
+                    <audio id="main-audio" src=""></audio>
+                  </div>
+                  <div class="controls">
+                    <i
+                      id="repeat-plist"
+                      class="material-icons"
+                      title="Playlist Loop">repeat</i
+                    >
+                    <!-- <i id="prev" class='bx bx-skip-previous'></i> -->
+                    <div id="prev" class="demo_block-icon-area">
+                      <img
+                        src="svg/previous.svg"
+                        alt="Ícone Retroceder"
+                        title="Ícone Retroceder"
+                        width="30"
+                        height="30"
+                        class="demo_block-icon"
+                        onLoad="SVGInject(this)"
+                      />
+                    </div>
+                    <div class="play-pause">
+                      <!-- <i class='bx bx-play'></i> -->
+                      <img
+                        class="demo_block-icon"
+                        alt="play button"
+                        title="play button"
+                        src="svg/play-button.svg"
+                      />
+                      <!-- <img src="svg/play.svg" alt="Ícone Play" title="Ícone Play" width="30" height="30" class="demo_block-icon" onLoad="SVGInject(this)"> -->
+                    </div>
+                    <!-- <i id="next" class='bx bx-skip-next'></i> -->
+                    <div id="next" class="demo_block-icon-area">
+                      <img
+                        src="svg/skip.svg"
+                        alt="Ícone Avançar"
+                        title="Ícone Retroceder"
+                        width="30"
+                        height="30"
+                        class="demo_block-icon"
+                        onLoad="SVGInject(this)"
+                      />
+                    </div>
+                    <!-- <i id="more-music" class='bx bxs-playlist'></i> -->
+                  </div>
+                </div>
+                <div class="music-list">
+                  <div class="header">
+                    <div class="row">
+                      <i id="more-music" class="bx bxs-playlist"></i>
+                    </div>
+                    <i id="close" class="bx bx-x"></i>
+                  </div>
+                  <ul></ul>
+                </div>
+
+                <!-- <div class="music-list">
+									<div class="header">
+										<div class="row">
+											<i id="more-music" class='bx bxs-playlist'></i>
+										</div>
+										<i id="close" class='bx bx-x'></i>
+									</div>
+									<ul>
+									</ul>
+								</div> -->
+              </div>
+            </div>
+            <div class="demo_player-box"></div>
+          </div>
+        </div>
+      </section>
+      <section id="portfolio" class="portfolio">
+        <div class="portfolio_container container">
+          <div class="portfolio_sec-ttl sec-ttl_center">
+            <h3 class="portfolio_title h2">
+              Locuções Realizadas para Grandes Marcas
+            </h3>
+
+            <p class="portfolio_subtitle">
+              Conheça algumas das locuções comerciais que já fiz.
+            </p>
+          </div>
+
+          <div class="portfolio_grid grid center">
+            <div class="portfolio_item box">
+              <a
+                href="https://www.youtube.com/watch?v=E1LCQlC7dEc"
+                class="portfolio_video_link"
+              >
+                <div class="portfolio_card">
+                  <div class="portfolio_card-img-area">
+                    <picture>
+                      <source
+                        srcset="img/video-thumb/nubank.webp"
+                        type="image/webp"
+                      />
+                      <source
+                        src="img/video-thumb/nubank.jpg"
+                        type="image/jpeg"
+                      />
+                      <img
+                        src="img/video-thumb/nubank.jpg"
+                        alt="thumbnail video nubank"
+                        class="portfolio_item_thumb"
+                        loading="lazy"
+                      />
+                    </picture>
+
+                    <span class="media_overlay"></span>
+                    <span class="media_tag">
+                      <img
+                        src="svg/youtube.svg"
+                        alt="YouTube"
+                        title="YouTube"
+                        width="17"
+                        height="17"
+                        class="media_tag-icon"
+                        onLoad="SVGInject(this)"
+                      />Youtube
+                    </span>
+                  </div>
+                  <div class="portfolio_card_txt">
+                    <h4 class="portfolio_card_title">Nubank</h4>
+                    <p class="portfolio_card_subtitle">
+                      Campanha 85 Milhões de Clientes
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="portfolio_item box">
+              <a
+                href="https://www.youtube.com/watch?v=A4ECwMX149A"
+                class="portfolio_video_link"
+              >
+                <div class="portfolio_card">
+                  <div class="portfolio_card-img-area">
+                    <picture>
+                      <source
+                        srcset="img/video-thumb/decathlon.webp"
+                        type="image/webp"
+                      />
+                      <source
+                        src="img/video-thumb/decathlon.jpg"
+                        type="image/jpeg"
+                      />
+                      <img
+                        src="img/video-thumb/decathlon.jpg"
+                        alt="thumbnail video decathlon"
+                        class="portfolio_item_thumb"
+                        loading="lazy"
+                      />
+                    </picture>
+
+                    <span class="media_overlay"></span>
+                    <span class="media_tag">
+                      <img
+                        src="svg/youtube.svg"
+                        alt="YouTube"
+                        title="YouTube"
+                        width="17"
+                        height="17"
+                        class="media_tag-icon"
+                        onLoad="SVGInject(this)"
+                      />Youtube
+                    </span>
+                  </div>
+
+                  <div class="portfolio_card_txt">
+                    <h4 class="portfolio_card_title">Decathlon</h4>
+                    <p class="portfolio_card_subtitle">
+                      Campanha "Ready To Play?"
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="portfolio_item box">
+              <a
+                href="https://www.youtube.com/watch?v=b_1T3P56sd0"
+                class="portfolio_video_link"
+              >
+                <div class="portfolio_card">
+                  <div class="portfolio_card-img-area">
+                    <picture>
+                      <source
+                        srcset="img/video-thumb/dux.webp"
+                        type="image/webp"
+                      />
+                      <source src="img/video-thumb/dux.jpg" type="image/jpeg" />
+                      <img
+                        src="img/video-thumb/dux.jpg"
+                        alt="thumbnail video Dux Protein Bar"
+                        class="portfolio_item_thumb"
+                        loading="lazy"
+                      />
+                    </picture>
+
+                    <span class="media_overlay"></span>
+                    <span class="media_tag">
+                      <img
+                        src="svg/youtube.svg"
+                        alt="YouTube"
+                        title="YouTube"
+                        width="17"
+                        height="17"
+                        class="media_tag-icon"
+                        onLoad="SVGInject(this)"
+                      />Youtube
+                    </span>
+                  </div>
+                  <div class="portfolio_card_txt">
+                    <h4 class="portfolio_card_title">Dux</h4>
+                    <p class="portfolio_card_subtitle">
+                      Campanha Dux Protein Bar
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="portfolio_item box">
+              <a
+                href="https://www.youtube.com/watch?v=Cg32LfC7lcU"
+                class="portfolio_video_link"
+              >
+                <div class="portfolio_card">
+                  <div class="portfolio_card-img-area">
+                    <picture>
+                      <source
+                        srcset="img/video-thumb/belezanaweb.webp"
+                        type="image/webp"
+                      />
+                      <source
+                        src="img/video-thumb/belezanaweb.jpg"
+                        type="image/jpeg"
+                      />
+                      <img
+                        src="img/video-thumb/belezanaweb.jpg"
+                        alt="thumbnail video beleza na web"
+                        class="portfolio_item_thumb"
+                        loading="lazy"
+                      />
+                    </picture>
+
+                    <span class="media_overlay"></span>
+                    <span class="media_tag">
+                      <img
+                        src="svg/youtube.svg"
+                        alt="YouTube"
+                        title="YouTube"
+                        width="17"
+                        height="17"
+                        class="media_tag-icon"
+                        onLoad="SVGInject(this)"
+                      />Youtube
+                    </span>
+                  </div>
+                  <div class="portfolio_card_txt">
+                    <h4 class="portfolio_card_title">Beleza na Web</h4>
+                    <p class="portfolio_card_subtitle">Campanha de Marca</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="portfolio_item box">
+              <a
+                href="https://www.youtube.com/watch?v=xHQFRPewuW4"
+                class="portfolio_video_link"
+              >
+                <div class="portfolio_card">
+                  <div class="portfolio_card-img-area">
+                    <picture>
+                      <source
+                        srcset="img/video-thumb/digioone.webp"
+                        type="image/webp"
+                      />
+                      <source
+                        src="img/video-thumb/digioone.jpg"
+                        type="image/jpeg"
+                      />
+                      <img
+                        src="img/video-thumb/digioone.jpg"
+                        alt="thumbnail digio one"
+                        class="portfolio_item_thumb"
+                        loading="lazy"
+                      />
+                    </picture>
+                    <span class="media_overlay"></span>
+                    <span class="media_tag">
+                      <img
+                        src="svg/youtube.svg"
+                        alt="YouTube"
+                        title="YouTube"
+                        width="17"
+                        height="17"
+                        class="media_tag-icon"
+                        onLoad="SVGInject(this)"
+                      />Youtube
+                    </span>
+                  </div>
+                  <div class="portfolio_card_txt">
+                    <h4 class="portfolio_card_title">Bradesco</h4>
+                    <p class="portfolio_card_subtitle">Campanha Digio One</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="portfolio_item box">
+              <a
+                href="https://www.youtube.com/watch?v=BnWMqW_nV_4"
+                class="portfolio_video_link"
+              >
+                <div class="portfolio_card">
+                  <div class="portfolio_card-img-area">
+                    <picture>
+                      <source
+                        srcset="img/video-thumb/mercadolivre.webp"
+                        type="image/webp"
+                      />
+                      <source
+                        srcset="img/video-thumb/mercadolivre.jpg"
+                        type="image/jpeg"
+                      />
+                      <img
+                        src="img/video-thumb/mercadolivre.jpg"
+                        alt="thumbnail video mercadolivre"
+                        class="portfolio_item_thumb"
+                        loading="lazy"
+                      />
+                    </picture>
+                    <span class="media_overlay"></span>
+                    <span class="media_tag">
+                      <img
+                        src="svg/youtube.svg"
+                        alt="YouTube"
+                        title="YouTube"
+                        width="17"
+                        height="17"
+                        class="media_tag-icon"
+                        onLoad="SVGInject(this)"
+                      />Youtube
+                    </span>
+                  </div>
+                  <div class="portfolio_card_txt">
+                    <h4 class="portfolio_card_title">Mercado Livre</h4>
+                    <p class="portfolio_card_subtitle">
+                      Campanha "Se tá bombando tá no Mercado Livre"
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="partners_white_band">
+          <div class="partners_container container">
+            <!-- <div class="sec-ttl_center">
+				  <h3 class="partners_title h2">Grandes marcas</h3>
+				  <p class="partners_subtitle">Algumas parcerias que firmei.</p>
+				</div> -->
+
+            <div class="partners_box p-rel">
+              <div class="partners_slide swiper">
+                <div class="swiper-wrapper">
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-nubank.png"
+                        alt="Nubank Logo"
+                        title="Nubank Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-google.png"
+                        alt="Logo Google"
+                        title="Logo Google"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-coca-cola.png"
+                        alt="Coca-Cola Logo"
+                        title="Coca-Cola Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-bradesco.png"
+                        alt="Logo Google"
+                        title="Logo Google"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-mercadolivre.png"
+                        alt="Mercado Livre Logo"
+                        title="Mercado Livre Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-belezanaweb.png"
+                        alt="Beleza na Web Logo"
+                        title="Beleza na Web Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-o-boticario.png"
+                        alt="O Boticario Logo"
+                        title="O Boticario Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-loccitane.png"
+                        alt="Loccitane Logo"
+                        title="Loccitane Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-bb.png"
+                        alt="Banco do Brasil Logo"
+                        title="Banco do Brasil Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-natura.png"
+                        alt="Natura Logo"
+                        title="Natura Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-itau.png"
+                        alt="Itaú Logo"
+                        title="Itaú Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+                  <div class="partners_slider swiper-slide">
+                    <div class="partners_card d-block w-100 tr-5s">
+                      <img
+                        src="img/logo-ambev.png"
+                        alt="Ambev Logo"
+                        title="Ambev Logo"
+                        width="200"
+                        height="200"
+                        class="partners_img d-block tr-5s"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="benefits" class="benefits">
+        <div class="benefits_container container">
+          <div class="benefits_grid grid center">
+            <div class="benefits_img-area">
+              <div class="benefits_img-wrapper benefits_img-wrapper-one">
+                <div class="benefits_img-item benefits_item-active">
+                  <picture>
+                    <source srcset="img/estudio.webp" type="image/webp" />
+
+                    <source srcset="img/estudio.jpg" type="image/jpeg" />
+
+                    <img
+                      src="img/estudio.jpg"
+                      alt="Vantagens Debis Candido"
+                      title="Vantagens Debis Candido"
+                      width="372"
+                      height="450"
+                      class="benefits_img"
+                      loading="lazy"
+                    />
+                  </picture>
+                </div>
+              </div>
+
+              <div class="benefits_img-wrapper benefits_img-wrapper-two">
+                <div class="benefits_img-item benefits_item-active">
+                  <picture>
+                    <source srcset="img/microfone.webp" type="image/webp" />
+
+                    <source srcset="img/microfone.jpg" type="image/jpeg" />
+
+                    <img
+                      src="img/microfone.jpg"
+                      alt="Vantagens Debis Candido"
+                      title="Vantagens Debis Candido"
+                      width="372"
+                      height="450"
+                      class="benefits_img"
+                      loading="lazy"
+                    />
+                  </picture>
+                </div>
+              </div>
+
+              <div class="benefits_block box">
+                <div class="benefits_block_title_area box">
+                  <div class="benefits_block-icon-area">
+                    <img
+                      src="svg/simbolo.svg"
+                      alt="Ícone Debis Candido"
+                      title="Ícone Debis Candido"
+                      width="30"
+                      height="30"
+                      class="benefits_block-icon"
+                      onLoad="SVGInject(this)"
+                    />
+                  </div>
+                  <div class="benefits_block-txt-area">
+                    <p class="benefits_block-txt">
+                      Estúdio profissional completo.
+                    </p>
+                  </div>
+                </div>
+                <ul class="structure_list">
+                  <li class="structure-item">
+                    <span class="structure_list-dot"></span>
+                    <p class="structure-item-txt">Microfone Neumann TLM 103</p>
+                  </li>
+                  <li class="structure-item">
+                    <span class="structure_list-dot"></span>
+                    <p class="structure-item-txt">
+                      Placa de Áudio Focusrite Scarlett
+                    </p>
+                  </li>
+                  <li class="structure-item">
+                    <span class="structure_list-dot"></span>
+                    <p class="structure-item-txt">
+                      Cabine Acústica Profissional
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="benefits_txt-area">
+              <div class="sec-ttl_left">
+                <h3 class="benefits_txt-title h2">
+                  O que a locução natural oferece?
+                </h3>
+
+                <p>
+                  Ao adotar um estilo autêntico, a locução publicitária evita
+                  clichês, utiliza uma linguagem que conversa com o público.
+                  Aqui você vai achar:
+                </p>
+              </div>
+
+              <div class="benefits_item box">
+                <div class="benefits_item-icon-area">
+                  <img
+                    src="svg/aumentar-o-volume.svg"
+                    alt="Emissão de Notas"
+                    title="Emissão de Notas"
+                    width="40"
+                    height="40"
+                    class="benefits_item-icon"
+                    onLoad="SVGInject(this)"
+                  />
+                </div>
+
+                <div class="benefits_item-txt-area">
+                  <h4 class="benefits_item-title">
+                    Conexão através da voz humana
+                  </h4>
+
+                  <p class="benefits_item-txt">
+                    Uma voz humanizada é facilmente assimilada por seu público e
+                    cria uma conexão.
+                  </p>
+                </div>
+              </div>
+
+              <div class="benefits_item box">
+                <div class="benefits_item-icon-area">
+                  <img
+                    src="svg/corrente.svg"
+                    alt="Organização Financeira"
+                    title="Organização Financeira"
+                    width="40"
+                    height="40"
+                    class="benefits_item-icon"
+                    onLoad="SVGInject(this)"
+                  />
+                </div>
+
+                <div class="benefits_item-txt-area">
+                  <h4 class="benefits_item-title">
+                    Estilo de transmissão autêntico:
+                  </h4>
+
+                  <p class="benefits_item-txt">
+                    Com um estilo autêntico você diferencia e personifica sua
+                    marca.
+                  </p>
+                </div>
+              </div>
+              <div class="benefits_item box">
+                <div class="benefits_item-icon-area">
+                  <img
+                    src="svg/coracao-comentario.svg"
+                    alt="Organização Financeira"
+                    title="Organização Financeira"
+                    width="40"
+                    height="40"
+                    class="benefits_item-icon"
+                    onLoad="SVGInject(this)"
+                  />
+                </div>
+
+                <div class="benefits_item-txt-area">
+                  <h4 class="benefits_item-title">
+                    Aproximação da marca com o público:
+                  </h4>
+
+                  <p class="benefits_item-txt">
+                    Sua marca personificada em uma voz humana, aproxima ela do
+                    seu público.
+                  </p>
+                </div>
+              </div>
+              <div class="benefits_item box">
+                <div class="benefits_item-icon-area">
+                  <img
+                    src="svg/distintivo.svg"
+                    alt="Organização Financeira"
+                    title="Organização Financeira"
+                    width="40"
+                    height="40"
+                    class="benefits_item-icon"
+                    onLoad="SVGInject(this)"
+                  />
+                </div>
+
+                <div class="benefits_item-txt-area">
+                  <h4 class="benefits_item-title">
+                    Qualidade e agilidade na entrega:
+                  </h4>
+
+                  <p class="benefits_item-txt">
+                    Em um processo simples e rápido sua
+                    <strong>locução</strong> será entregue com qualidade máxima.
+                  </p>
+                </div>
+              </div>
+
+              <!-- <div class="benefits_item box">
+					<div class="benefits_item-icon-area">
+					  <img
+						src="svg/corrente.svg"
+						alt="Organização Financeira"
+						title="Organização Financeira"
+						width="40"
+						height="40"
+						class="benefits_item-icon"
+						onLoad="SVGInject(this)"
+					  />
+					</div>
+	
+					<div class="benefits_item-txt-area">
+					  <h4 class="benefits_item-title">
+						Estilo de transmissão autêntico:
+					  </h4>
+	
+					  <p class="benefits_item-txt">
+						Com um estilo autêntico você diferencia e personifica sua
+						marca.
+					  </p>
+					</div>
+				  </div> -->
+
+              <a
+                href="https://forms.gle/N77SNtLXACgnPrM5A"
+                title="Form Contato Debis Candido"
+                class="btn_benefits btn secondary"
+                target="_blank"
+              >
+                <span class="btn_txt">Tá bom Debis, eu quero sua voz</span>
+
+                <span class="btn_icon-area">
+                  <img
+                    src="svg/simbolo.svg"
+                    alt="Ícone Debis Candido"
+                    title="Ícone Debis Candido"
+                    width="10"
+                    height="10"
+                    class="btn_icon"
+                    onLoad="SVGInject(this)"
+                  />
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="testimony" class="testimony">
+        <div class="testimony_container container">
+          <div class="sec-ttl_center">
+            <h3 class="testimony_title h2">
+              Opinião de alguns clientes queridos ❤️
+            </h3>
+            <p class="testimony_subtitle">
+              Veja abaixo a opinião de alguns clientes que já solicitaram uma
+              locução profissional.
+            </p>
+          </div>
+          <div class="testimony_box p-rel">
+            <div class="testimony_slide swiper">
+              <div class="swiper-wrapper">
+                <div class="testimony_slider swiper-slide">
+                  <div class="testimony_card d-block w-100 tr-5s one">
+                    <div class="testimony_card-ctt-area">
+                      <div class="testimony_txt-area">
+                        <img
+                          src="svg/aspas.svg"
+                          alt="Aspas"
+                          title="Aspas"
+                          width="40"
+                          height="40"
+                          class="testimony_quotes-icon d-block tr-5s"
+                          onload="SVGInject(this)"
+                        />
+                        <span class="testimony_txt tr-5s">
+                          Débis é uma locutora responsável, pontual,
+                          comprometida e de características muito próprias. Hoje
+                          ela é um destaque por suas qualidades num universo
+                          extensíssimo de opções de vozes disponíveis. Trabalhar
+                          com Débis é sempre um prazer!
+                        </span>
+                      </div>
+                      <span class="testimony_client-area box v-center">
+                        <span class="testimony_client-img-area">
+                          <picture>
+                            <!-- <source srcset="img/cliente-3.webp" type="image/webp"> -->
+                            <source srcset="img/veri.jpg" type="image/jpeg" />
+                            <img
+                              src="img/veri.jpg"
+                              alt="Cliente Veridiana Toledo"
+                              title="Cliente Veridiana Toledo"
+                              width="58"
+                              height="58"
+                              loading="lazy"
+                              class="testimony_client-img d-block"
+                            />
+                          </picture>
+                        </span>
+                        <span class="testimony_client-info-area">
+                          <span class="testimony_client d-block f-2 tr-5s"
+                            >Veridiana Toledo</span
+                          >
+                          <span class="testimony_role d-block tr-5s"
+                            >Agente de locutores e produtora de elenco vocal
+                          </span>
+                        </span>
+                        <!-- <span class="testimony_company">
+							  Empresa de produção</span
+							> -->
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="testimony_slider swiper-slide">
+                  <div class="testimony_card d-block w-100 tr-5s two">
+                    <div class="testimony_card-ctt-area">
+                      <div class="testimony_txt-area">
+                        <img
+                          src="svg/aspas.svg"
+                          alt="Aspas"
+                          title="Aspas"
+                          width="40"
+                          height="40"
+                          class="testimony_quotes-icon d-block tr-5s"
+                          onload="SVGInject(this)"
+                        />
+                        <span class="testimony_txt tr-5s">
+                          O trabalho que a Debí faz é incrível. Ela vai muito
+                          além da locução, sugerindo ajustes e adequações que
+                          fazem com que o resultado final que muito melhor!
+                        </span>
+                      </div>
+                      <span class="testimony_client-area box v-center">
+                        <span class="testimony_client-img-area">
+                          <picture>
+                            <!-- <source srcset="img/cliente-3.webp" type="image/webp"> -->
+                            <source
+                              srcset="img/thiago-lima.jpg"
+                              type="image/jpeg"
+                            />
+                            <img
+                              src="img/thiago-lima.jpg"
+                              alt="Cliente de Debis Candido"
+                              title="Cliente de Debis Candido"
+                              width="58"
+                              height="58"
+                              loading="lazy"
+                              class="testimony_client-img d-block"
+                            />
+                          </picture>
+                        </span>
+                        <span class="testimony_client-info-area">
+                          <span class="testimony_client d-block f-2 tr-5s"
+                            >Thiago Lima</span
+                          >
+                          <span class="testimony_role d-block tr-5s"
+                            >Produtor</span
+                          ><br />
+                          <!-- <span class="testimony_company">
+								Empresa de produção</span
+							  > -->
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="testimony_slider swiper-slide">
+                  <div class="testimony_card d-block w-100 tr-5s three">
+                    <div class="testimony_card-ctt-area">
+                      <div class="testimony_txt-area">
+                        <img
+                          src="svg/aspas.svg"
+                          alt="Aspas"
+                          title="Aspas"
+                          width="40"
+                          height="40"
+                          class="testimony_quotes-icon d-block tr-5s"
+                          onload="SVGInject(this)"
+                        />
+                        <span class="testimony_txt tr-5s">
+                          Debis é parceira desde sempre. Muito bom trabalhar com
+                          ela, sempre indico. Muito sucesso =)
+                        </span>
+                      </div>
+                      <span class="testimony_client-area box v-center">
+                        <span class="testimony_client-img-area">
+                          <picture>
+                            <!-- <source srcset="img/cliente-3.webp" type="image/webp"> -->
+                            <source
+                              srcset="img/felipe-colenci.jpg"
+                              type="image/jpeg"
+                            />
+                            <img
+                              src="img/felipe-colenci.jpg"
+                              alt="Cliente de Debis Candido"
+                              title="Cliente de Debis Candido"
+                              width="58"
+                              height="58"
+                              loading="lazy"
+                              class="testimony_client-img d-block"
+                            />
+                          </picture>
+                        </span>
+                        <span class="testimony_client-info-area">
+                          <span class="testimony_client d-block f-2 tr-5s"
+                            >Felipe Colenci</span
+                          >
+                          <span class="testimony_role d-block tr-5s"
+                            >Fundador e diretor de produção
+                          </span><br />
+                          <span class="testimony_company">Fuzzr</span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="testimony_slider swiper-slide">
+                  <div class="testimony_card d-block w-100 tr-5s two">
+                    <div class="testimony_card-ctt-area">
+                      <div class="testimony_txt-area">
+                        <img
+                          src="svg/aspas.svg"
+                          alt="Aspas"
+                          title="Aspas"
+                          width="40"
+                          height="40"
+                          class="testimony_quotes-icon d-block tr-5s"
+                          onload="SVGInject(this)"
+                        />
+                        <span class="testimony_txt tr-5s">
+                          A Debis é o tipo de pessoa que deixa o trabalho mais
+                          leve e fácil com uma qualidade imbatível. Trabalhamos
+                          com as locuções dela há quase 5 anos e normalmente é
+                          aquele job que emplaca de primeira sem refação. Debis
+                          é nossa locução favorita sem nem parecer locução e sim
+                          uma amiga que ta te contando alguma coisa legal.
+                        </span>
+                      </div>
+                      <span class="testimony_client-area box v-center">
+                        <span class="testimony_client-img-area">
+                          <picture>
+                            <!-- <source srcset="img/cliente-3.webp" type="image/webp"> -->
+                            <source srcset="img/raphael.png" type="image/png" />
+                            <img
+                              src="img/raphael.png"
+                              alt="Cliente de Debis Candido"
+                              title="Cliente de Debis Candido"
+                              width="58"
+                              height="58"
+                              loading="lazy"
+                              class="testimony_client-img d-block"
+                            />
+                          </picture>
+                        </span>
+                        <span class="testimony_client-info-area">
+                          <span class="testimony_client d-block f-2 tr-5s"
+                            >Raphael Erichsen</span
+                          >
+                          <span class="testimony_role d-block tr-5s"
+                            >Diretor e produtor executivo</span
+                          ><br />
+                          <span class="testimony_company">3film</span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="testimony_nav-area">
+              <button
+                type="button"
+                class="theme-carousel_button-prev testimony_prev"
+              >
+                <img
+                  src="svg/esquerda.svg"
+                  alt="Esquerda"
+                  title="Esquerda"
+                  width="16"
+                  height="16"
+                  class="theme-carousel_nav-icon"
+                  onLoad="SVGInject(this)"
+                />
+              </button>
+              <button
+                type="button"
+                class="theme-carousel_button-next testimony_next"
+              >
+                <img
+                  src="svg/direita.svg"
+                  alt="Direita"
+                  title="Direita"
+                  width="16"
+                  height="16"
+                  class="theme-carousel_nav-icon"
+                  onLoad="SVGInject(this)"
+                />
+              </button>
+            </div>
+          </div>
+          <div class="testimony_dots theme-carousel_dots"></div>
+        </div>
+      </section>
+      <section id="process" class="process">
+        <div class="process_container container">
+          <div class="sec-ttl_center">
+            <h3 class="process_title h2">Entenda como será a nossa parceria</h3>
+            <p>Entenda como é o processo do serviço de locução comigo.</p>
+          </div>
+          <div class="process_grid grid center">
+            <div class="process_item box">
+              <div class="process_img-area">
+                <img
+                  src="svg/resume-c.svg"
+                  alt="Deu match"
+                  title="Deu match"
+                  class="process_img"
+                />
+              </div>
+              <div class="process_txt-area">
+                <h4 class="process_title">1. Compatibilidade</h4>
+                <p class="process_txt">
+                  Primeiro, você vai analisar se a minha voz é compatível com a
+                  sua publicidade.
+                </p>
+              </div>
+            </div>
+            <div class="process_item box">
+              <div class="process_img-area">
+                <img
+                  src="svg/customer-service-n.svg"
+                  alt="Deu match"
+                  title="Deu match"
+                  class="process_img"
+                />
+              </div>
+              <div class="process_txt-area">
+                <h4 class="process_title">2. Bate-Papo</h4>
+                <p class="process_txt">
+                  Assim que decidido, nós vamos fazer um bate papo para eu
+                  entender as necessidades da sua marca e de como será a ação.
+                </p>
+              </div>
+            </div>
+            <div class="process_item box">
+              <div class="process_img-area">
+                <img
+                  src="svg/contract-n2.svg"
+                  alt="Deu match"
+                  title="Deu match"
+                  class="process_img"
+                />
+              </div>
+              <div class="process_txt-area">
+                <h4 class="process_title">3. Contrato</h4>
+                <p class="process_txt">
+                  Depois eu te envio um contrato para formalizarmos nossa
+                  parceria!
+                </p>
+              </div>
+            </div>
+            <div class="process_item box">
+              <div class="process_img-area">
+                <img
+                  src="svg/video-and-audio-n2.svg"
+                  alt="Deu match"
+                  title="Deu match"
+                  class="process_img"
+                />
+              </div>
+              <div class="process_txt-area">
+                <h4 class="process_title">4. Envio do Áudio</h4>
+                <p class="process_txt">
+                  Assim que pronto, eu te envio o áudio em perfeito estádo para
+                  ser aplicado na sua campanha!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="about">
+        <div class="about_container container">
+          <div class="about_grid grid center">
+            <div class="about_txt-area">
+              <div class="sec-ttl_left">
+                <!-- <span class="ttl-sub">Sobre</span> -->
+                <div class="sec-ttl_left">
+                  <div class="about_title_box">
+                    <h3 class="about_title h2">Sobre mim</h3>
+                    <div class="about_icon">
+                      <img
+                        src="svg/simbolo.svg"
+                        alt="Ícone Debis Candido"
+                        title="Ícone Debis Candido"
+                        width="50"
+                        height="50"
+                        class="about_icon"
+                        onLoad="SVGInject(this)"
+                      />
+                    </div>
+                  </div>
+                  <p>Conheça um pouco mais sobre mim e sobre o meu trabalho.</p>
+                </div>
+                <!-- <p class="about_subtitle">Sofisticação, credibilidade e sustentabilidade</p> -->
+              </div>
+              <p class="about_txt">
+                Oiê, me chamo Débis Candido, sou
+                <strong> especialista em locução publicitária </strong> natural e
+                conversada.
+              </p>
+              <p class="about_txt">
+                Interpretação versátil e criativa, para projetos promocionais e
+                institucionais, com timbre que vai de 25 a 40 anos.
+                Interpretação com ou sem sotaque neutro. Voz limpa e com ótima
+                dicção. Habilidade em Inglês para pronúncia de nomes e
+                expressões nesta língua.
+              </p>
+              <p class="about_txt">
+                Como locutora comercial já fui a voz de projetos publicitários e
+                institucionais para marcas como: Ambev, Coca Cola, Nubank, Banco
+                do Brasil, Itau, O Boticário, Natura, Unimed, entre outras.
+              </p>
+              <p class="about_txt">
+                Tenho experiência em diferentes tipos de locução: TV,
+                Publicidade e propaganda, Institucional, Rádio, URA, Espera
+                Telefônica, Podcast, Treinamento, Vídeo de Internet, Narração,
+                Voiceover, VSL, Meditação, Vinhetas, Abertura de Eventos, Áudio
+                Descrição, Varejo, APPs, Emotivos, Coloquial, Voz Original.
+              </p>
+              <p class="about_txt">
+                Entusiasta da arte da voz, busco aprimorar novas vozes para
+                criação de novos personagens, estudando voz criativa juntamente
+                com teatro.
+              </p>
+            </div>
+            <div class="about_img-area">
+              <img
+                src="img/about.jpg"
+                alt="Debis Candido"
+                title="Debis Candido"
+                width="685"
+                height="732"
+                loading="lazy"
+                class="about_img"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- <section class="about">
+			<div class="about_container container">
+			  <div class="about_box box">
+				<div class="about_txt_area">
+				  <div class="sec-ttl_left">
+					<div class="about_title_box">
+					  <h3 class="about_title h2">Sobre mim</h3>
+					  <div class="about_icon"
+						><img
+						  src="svg/simbolo.svg"
+						  alt="Ícone Debis Candido"
+						  title="Ícone Debis Candido"
+						  width="50"
+						  height="50"
+						  class="about_icon"
+						  onLoad="SVGInject(this)"
+					  />
+					  </div>
+					</div>
+					<p>Conheça um pouco mais sobre mim e sobre o meu trabalho.</p>
+				  </div>
+				  <p class="about_txt">
+					Oiê, me chamo Débis Candido, sou especialista em locução
+					publicitária natural e conversada.
+				  </p>
+				  <p class="about_txt">
+					Interpretação versátil e criativa, para projetos promocionais e
+					institucionais, com timbre que vai de 25 a 40 anos.
+					Interpretação com ou sem sotaque neutro. Voz limpa e com ótima
+					dicção. Habilidade em Inglês para pronúncia de nomes e
+					expressões nesta língua.
+				  </p>
+				  <p class="about_txt">
+					Já fui a voz de projetos publicitários e institucionais para
+					marcas como: Ambev, Coca Cola, Nubank, Banco do Brasil, Itau, O
+					Boticário, Natura, Unimed, entre outras.
+				  </p>
+				  <p class="about_txt">
+					Tenho experiência em diferentes tipos de locução: TV,
+					Publicidade e propaganda, Institucional, Rádio, URA, Espera
+					Telefônica, Podcast, Treinamento, Vídeo de Internet, Narração,
+					Voiceover, VSL, Meditação, Vinhetas, Abertura de Eventos, Áudio
+					Descrição, Varejo, APPs, Emotivos, Coloquial, Voz Original.
+				  </p>
+				  <p class="about_txt">
+					Entusiasta da arte da voz, busco aprimorar novas vozes para
+					criação de novos personagens, estudando voz criativa juntamente
+					com teatro.
+				  </p>
+	
+				  <a
+					href="#modal"
+					title="Modal para Cadastro no Debis Candido"
+					class="btn_about btn secondary"
+				  >
+					<span class="btn_txt">Quero trabalhar com você</span>
+					<span class="btn_icon-area">
+					  <img
+						src="svg/logo-branco.svg"
+						alt="Ícone Debis Candido"
+						title="Ícone Debis Candido"
+						width="10"
+						height="10"
+						class="btn_icon"
+						onLoad="SVGInject(this)"
+					  />
+					</span>
+				  </a>
+				</div>
+				<div class="about_img_area">
+				  <img
+					src="img/about.jpg"
+					alt="Débis"
+					title="Débis"
+					width="400"
+					height="400"
+					class="about_img"
+					loading="lazy"
+				  />
+				</div>
+			  </div>
+			</div>
+		  </section> -->
+      <footer class="footer">
+        <div class="footer_container container">
+          <div class="footer_grid grid v-center g-1-tab">
+            <div class="footer_lgpd-area or-2-tab ta-center-tab">
+              <ul class="footer_lgpd-list">
+                <li class="footer_lgpd-item">
+                  <a
+                    href="politica-de-privacidade"
+                    title="Política de Privacidade"
+                    target="_blank"
+                    class="footer_lgpd-link tr-5s">Política de Privacidade</a
+                  >
+                </li>
+                <li class="footer_lgpd-item">
+                  <a
+                    href="politica-de-cookies"
+                    title="Política de Cookies"
+                    target="_blank"
+                    class="footer_lgpd-link tr-5s">Política de Cookies</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="footer_copyright-area or-1-tab ta-center">
+              <p class="footer_copyright-title f-2">
+                Copyright &copy; Débis Candido,
+                <!--?= date('Y') ?-->
+                - CNPJ: 43.715.422/0001-56
+              </p>
+              <small class="footer_copyright-disclaimer lh-sm"
+                >O site Débis Candido segue todas as normas da Lei Geral de
+                Proteção de Dados Pessoais (LGPD), Lei n° 13.709/2018 para
+                proteger os dados, direitos fundamentais de liberdade e
+                privacidade dos usuários da internet.</small
+              >
+            </div>
+            <div class="footer_author-area or-3-tab ta-right ta-center-tab">
+              <a
+                href="https://www.tweb.com.br/"
+                title="Site Tweb"
+                target="_blank"
+              >
+                <p class="footer_author-text">
+                  Desenvolvido por
+                  <img
+                    src="svg/tweb.svg"
+                    alt="Logo da tWeb Marketing de Performance"
+                    title="Logo da tWeb Marketing de Performance"
+                    width="55"
+                    height="19"
+                    loading="lazy"
+                    class="footer_author-logo"
+                  />
+                </p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <div
+        class="iframe-lightbox p-fix abs-0 box v-center center w-100"
+        style="display: none"
+      >
+        <div class="iframe-lightbox_overlay p-fix abs-0"></div>
+        <div class="iframe-lightbox_holder p-rel">
+          <button type="button" class="iframe-lightbox_close p-rel d-block"
+          ></button>
+          <div class="iframe-lightbox_responsive-embed p-rel w-100"></div>
+        </div>
+      </div>
+      <div
+        class="img-lightbox p-fix abs-0 box v-center center w-100"
+        style="display: none"
+      >
+        <div class="img-lightbox_overlay p-fix abs-0"></div>
+        <div class="img-lightbox_holder p-rel">
+          <button type="button" class="img-lightbox_close p-rel d-block"
+          ></button>
+          <div class="img-lightbox_nav-area">
+            <button type="button" class="img-lightbox_prev p-abs tr-5s">
+              <img
+                src="svg/esquerda.svg"
+                alt="Esquerda"
+                title="Esquerda"
+                width="24"
+                height="24"
+                class="img-lightbox_nav-icon"
+                onLoad="SVGInject(this)"
+              />
+            </button>
+            <button type="button" class="img-lightbox_next p-abs tr-5s">
+              <img
+                src="svg/direita.svg"
+                alt="Direita"
+                title="Direita"
+                width="24"
+                height="24"
+                class="img-lightbox_nav-icon"
+                onLoad="SVGInject(this)"
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+      <a
+        href="https://forms.gle/N77SNtLXACgnPrM5A"
+        title="Form Contato Debis Candido"
+        class="fixed-whatsapp p-fix box v-center center tr-5s"
+        target="_blank"
+      >
+        <img
+          src="svg/whatsapp.svg"
+          alt="WhatsApp"
+          title="WhatsApp"
+          width="35"
+          height="35"
+          class="fixed-whatsapp_icon p-rel"
+          onload="SVGInject(this)"
+        />
+      </a>
+      <div
+        class="modal p-fix abs-0 w-100 h-100 ta-center"
+        id="modal"
+        style="display: none"
+      >
+        <div class="modal_overlay p-fix abs-0 w-100 h-100"></div>
+        <div class="modal_holder p-rel ta-left">
+          <div class="modal_box">
+            <div class="modal_header box">
+              <div class="modal_header-icon-area">
+                <img
+                  src="svg/whatsapp.svg"
+                  alt="Logo do WhatsApp"
+                  title="Logo do WhatsApp"
+                  width="55"
+                  height="55"
+                  class="modal_header-icon"
+                  onload="SVGInject(this)"
+                />
+              </div>
+              <div class="modal_header-title-area">
+                <div class="modal_header-title c-white f-2">
+                  Fale Conosco via WhatsApp
+                </div>
+                <div class="modal_header-description c-white f-1">
+                  Retornaremos sua solicitação em breve.
+                </div>
+              </div>
+              <div class="modal_close-area">
+                <button type="button" class="modal_close p-rel tr-5s"></button>
+              </div>
+            </div>
+            <div class="modal_body">
+              <form
+                id="form_modal"
+                class="form modal_form"
+                enctype="multipart/form-data"
+                action="enviaModalWhatsapp.php"
+              >
+                <div class="form_field-area">
+                  <input
+                    type="text"
+                    name="modal_name"
+                    id="modal_name"
+                    class="form_field form_input"
+                    required
+                  />
+                  <label for="modal_name" class="form_label">Seu nome</label>
+                  <img
+                    src="svg/nome.svg"
+                    alt="Nome"
+                    title="Nome"
+                    width="16"
+                    height="16"
+                    class="form_icon"
+                    onload="SVGInject(this)"
+                  />
+                </div>
+                <div class="form_field-area">
+                  <input
+                    type="text"
+                    name="modal_mail"
+                    id="modal_mail"
+                    class="form_field form_input"
+                    required
+                  />
+                  <label for="modal_mail" class="form_label">Seu e-mail</label>
+                  <img
+                    src="svg/email.svg"
+                    alt="E-mail"
+                    title="E-mail"
+                    width="16"
+                    height="16"
+                    class="form_icon"
+                    onload="SVGInject(this)"
+                  />
+                </div>
+                <div class="form_field-area">
+                  <input
+                    type="text"
+                    name="modal_phone"
+                    id="modal_phone"
+                    class="form_field form_input form_mask-phone"
+                    required
+                  />
+                  <label for="modal_phone" class="form_label"
+                    >Seu telefone</label
+                  >
+                  <img
+                    src="svg/telefone.svg"
+                    alt="Telefone"
+                    title="Telefone"
+                    width="16"
+                    height="16"
+                    class="form_icon"
+                    onload="SVGInject(this)"
+                  />
+                </div>
+                <div class="form_field-area">
+                  <textarea
+                    name="modal_msg"
+                    id="modal_msg"
+                    class="form_field form_textarea"
+                    required></textarea>
+                  <label for="modal_msg" class="form_label"
+                    >Qual é a sua necessidade?</label
+                  >
+                  <img
+                    src="svg/mensagem.svg"
+                    alt="Mensagem"
+                    title="Mensagem"
+                    width="16"
+                    height="16"
+                    class="form_icon"
+                    onload="SVGInject(this)"
+                  />
+                </div>
+                <div class="form_field-area">
+                  <small class="form_lgpd-txt"
+                    >Para estar de acordo com a Lei Geral de Proteção de Dados
+                    Pessoais (LGPD), você nos autoriza a contatá-lo por
+                    WhatsApp, SMS, ligações e e-mail seguindo nossa
+                    <a
+                      href="politica-de-privacidade"
+                      title="Política de Privacidade"
+                      target="_blank"
+                      class="form_lgpd-link">política de privacidade</a
+                    >? Você pode cancelar essa autorização quando desejar.</small
+                  >
+                  <div class="form_checkbox-box box v-center">
+                    <input
+                      type="checkbox"
+                      id="modal_lgpd-accept"
+                      name="modal_lgpd-accept"
+                      value="Aceito"
+                      class="form_lgpd-checkbox"
+                    />
+                    <label for="modal_lgpd-accept" class="form_lgpd-label"
+                      >Sim, eu aceito.</label
+                    >
+                  </div>
+                </div>
+                <input type="hidden" id="referencia" name="referencia" />
+                <input type="hidden" id="utm_source" name="utm_source" />
+                <input type="hidden" id="utm_medium" name="utm_medium" />
+                <input type="hidden" id="utm_campaign" name="utm_campaign" />
+                <input type="hidden" id="utm_term" name="utm_term" />
+                <input type="hidden" id="utm_content" name="utm_content" />
+                <input type="hidden" id="scoring" name="scoring" />
+                <input type="hidden" id="pagina" name="pagina" />
+                <div class="form_field-area">
+                  <button
+                    type="submit"
+                    name="modal_submit"
+                    id="modal_submit"
+                    class="form_btn btn wpp"
+                    disabled
+                  >
+                    Enviar solicitação
+                  </button>
+                </div>
+              </form>
+              <div id="alerta_whats_modal"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="warning p-fix mx-auto"
+        id="privacy-warning"
+        style="display: none"
+      >
+        <div class="warning_container container">
+          <div class="warning_box box v-center beetween">
+            <div class="warning_text-area w-100-mob ta-center-mob">
+              <p class="warning_text d-block lh-sm">
+                Utilizamos
+                <a
+                  href="politica-de-cookies"
+                  title="Política de Cookies"
+                  target="_blank"
+                  class="warning_link f-2 tr-5s">Cookies Essenciais</a
+                >
+                e tecnologias semelhantes de acordo com a nossa
+                <a
+                  href="politica-de-privacidade"
+                  title="Política de Privacidade"
+                  target="_blank"
+                  class="warning_link f-2 tr-5s">Política de Privacidade</a
+                >
+                e, ao continuar navegando, você concorda com estas condições.
+              </p>
+            </div>
+            <div class="warning_button-area ta-center-mob">
+              <button
+                type="button"
+                class="warning_button d-block w-100 f-2 tr-5s"
+                id="privacy-close"
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script is:inline type="jslazy" src="js/swiper.js"></script>
+    <script is:inline type="jslazy" src="js/main.js"></script>
+    <!-- Scripts players -->
+    <script is:inline src="js/music-list.js"></script>
+    <script is:inline src="js/script.js"></script>
+    <!-- Scripts tWeb-->
+    <!-- <script src="js/cookies.js"></script>
+    <script src="js/tweb.js"></script> -->
+  </body>
 </html>
