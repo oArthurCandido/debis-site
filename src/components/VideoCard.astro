@@ -1,0 +1,48 @@
+---
+interface Props {
+  videoLink: string;
+  thumb: string;
+  thumbWebp: string;
+  alt: string;
+  title: string;
+  subtitle: string;
+}
+
+const { videoLink, thumb, thumbWebp, alt, title, subtitle } = Astro.props;
+---
+
+<div class="portfolio_item box">
+  <a href={videoLink} class="portfolio_video_link">
+    <div class="portfolio_card">
+      <div class="portfolio_card-img-area">
+        <picture>
+          <source srcset={thumbWebp} type="image/webp" />
+          <source src={thumb} type="image/jpeg" />
+          <img
+            src={thumb}
+            alt={alt}
+            class="portfolio_item_thumb"
+            loading="lazy"
+          />
+        </picture>
+
+        <span class="media_overlay"></span>
+        <span class="media_tag">
+          <img
+            src="svg/youtube.svg"
+            alt="YouTube"
+            title="YouTube"
+            width="17"
+            height="17"
+            class="media_tag-icon"
+            onload="SVGInject(this)"
+          />Youtube
+        </span>
+      </div>
+      <div class="portfolio_card_txt">
+        <h4 class="portfolio_card_title">{title}</h4>
+        <p class="portfolio_card_subtitle">{subtitle}</p>
+      </div>
+    </div>
+  </a>
+</div> 

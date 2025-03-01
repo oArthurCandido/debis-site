@@ -1,0 +1,21 @@
+---
+import VideoCard from './VideoCard.astro';
+import data from '../data/data.json';
+
+const { videos } = data;
+---
+
+<div class="portfolio_grid grid center">
+  {
+    videos.map((video) => (
+      <VideoCard
+        videoLink={video.videoLink}
+        thumb={video.thumb}
+        thumbWebp={video.thumbWebp}
+        alt={video.alt}
+        title={video.title}
+        subtitle={video.subtitle}
+      />
+    ))
+  }
+</div>

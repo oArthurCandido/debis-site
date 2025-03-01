@@ -1,0 +1,58 @@
+{
+  "videos": [
+    {
+      "id": 1,
+      "videoLink": "https://www.youtube.com/watch?v=E1LCQlC7dEc",
+      "thumb": "img/video-thumb/nubank.jpg",
+      "thumbWebp": "img/video-thumb/nubank.webp",
+      "alt": "thumbnail video nubank",
+      "title": "Nubank",
+      "subtitle": "Campanha 85 Milhões de Clientes"
+    },
+    {
+      "id": 2,
+      "videoLink": "https://www.youtube.com/watch?v=A4ECwMX149A",
+      "thumb": "img/video-thumb/decathlon.jpg",
+      "thumbWebp": "img/video-thumb/decathlon.webp",
+      "alt": "thumbnail video decathlon",
+      "title": "Decathlon",
+      "subtitle": "Campanha \"Ready To Play?\""
+    },
+    {
+      "id": 3,
+      "videoLink": "https://www.youtube.com/watch?v=b_1T3P56sd0",
+      "thumb": "img/video-thumb/dux.jpg",
+      "thumbWebp": "img/video-thumb/dux.webp",
+      "alt": "thumbnail video Dux Protein Bar",
+      "title": "Dux",
+      "subtitle": "Campanha Dux Protein Bar"
+    },
+    {
+      "id": 4,
+      "videoLink": "https://www.youtube.com/watch?v=Cg32LfC7lcU",
+      "thumb": "img/video-thumb/belezanaweb.jpg",
+      "thumbWebp": "img/video-thumb/belezanaweb.webp",
+      "alt": "thumbnail video beleza na web",
+      "title": "Beleza na Web",
+      "subtitle": "Campanha de Marca"
+    },
+    {
+      "id": 5,
+      "videoLink": "https://www.youtube.com/watch?v=xHQFRPewuW4",
+      "thumb": "img/video-thumb/digioone.jpg",
+      "thumbWebp": "img/video-thumb/digioone.webp",
+      "alt": "thumbnail digio one",
+      "title": "Bradesco",
+      "subtitle": "Campanha Digio One"
+    },
+    {
+      "id": 6,
+      "videoLink": "https://www.youtube.com/watch?v=BnWMqW_nV_4",
+      "thumb": "img/video-thumb/mercadolivre.jpg",
+      "thumbWebp": "img/video-thumb/mercadolivre.webp",
+      "alt": "thumbnail video mercadolivre",
+      "title": "Mercado Livre",
+      "subtitle": "Campanha \"Se tá bombando tá no Mercado Livre\""
+    }
+  ]
+}

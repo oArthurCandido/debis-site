@@ -1,0 +1,61 @@
+export type VideosType = VideoType[]
+
+ export type VideoType = {
+  kind: string,
+    etag: string,
+    id: string,
+    snippet: {
+      publishedAt: string,
+      channelId: string,
+      title: string,
+      description: string,
+      thumbnails: {
+        default: {
+          url: string
+        },
+        medium: {
+          url: string
+        },
+        high: {
+          url: string,
+          width: number,
+          height: number
+        }
+      },
+      channelTitle: string,
+      liveBroadcastContent: string,
+      publishTime: string
+    }
+}
+
+import { VideosType } from "@/types/app";
+
+const api_key = process.env.YOUTUBE_API_KEY;
+
+export const getPlaylist = async () => {
+  const res = await fetch(
+    `https://youtube.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=PLg8eiO5qQ3wqbwkjGkRvIWamx37Xi8CU5&key=${api_key}`
+  );
+  const data = await res.json();
+  return data;
+};
+
+export const getVideosData = async (tag: string): Promise<VideosType> => {
+  const playlist = await getPlaylist();
+  const items = playlist.items;
+  const videosIds = items.map((item: any) => item.contentDetails.videoId);
+  const fetchUrlWithIds = `https://youtube.googleapis.com/youtube/v3/videos?part=snippet&id=${videosIds.join(
+    "&id="
+  )}&key=${api_key}`;
+  const res = await fetch(fetchUrlWithIds, { next: { revalidate: 120 } });
+  const data = await res.json();
+  const filteredData = data.items.filter((item: any) =>
+    item.snippet.tags.includes(tag)
+  );
+  // console.log('filteredData',filteredData[0].snippet.tags)
+  // const slowData: VideosType = await new Promise((resolve) => setTimeout(() => resolve(filteredData), 2000));
+
+  return filteredData;
+};
+
+YOUTUBE_API_KEY=AIzaSyBO850b21HrR4vTn2yBtiVZL7eP7fDmv64
