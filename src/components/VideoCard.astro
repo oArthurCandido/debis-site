@@ -15,6 +15,7 @@ const { videoLink, thumb, thumbWebp, alt, title, subtitle } = Astro.props;
   <a href={videoLink} class="portfolio_video_link">
     <div class="portfolio_card">
       <div class="portfolio_card-img-area">
+        <span class="media_overlay"></span>
         <picture>
           <source srcset={thumbWebp} type="image/webp" />
           <source src={thumb} type="image/jpeg" />
@@ -26,7 +27,6 @@ const { videoLink, thumb, thumbWebp, alt, title, subtitle } = Astro.props;
           />
         </picture>
 
-        <span class="media_overlay"></span>
         <span class="media_tag">
           <img
             src="svg/youtube.svg"
@@ -45,4 +45,5 @@ const { videoLink, thumb, thumbWebp, alt, title, subtitle } = Astro.props;
       </div>
     </div>
   </a>
-</div> 
+</div>
+

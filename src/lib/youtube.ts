@@ -1,0 +1,36 @@
+import type { VideosType } from "../types/app";
+
+// const YOUTUBE_API_KEY = 'AIzaSyBO850b21HrR4vTn2yBtiVZL7eP7fDmv64';
+
+// export const getPlaylist = async () => {
+//   const res = await fetch(
+//     `https://youtube.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=PLg8eiO5qQ3wpRkXKMb2gXUbRmWFAqzKj2&key=${YOUTUBE_API_KEY}`
+//   );
+//   const data = await res.json();
+//   return data;
+// };
+
+// export const getVideosData = async (tag: string): Promise<VideosType> => {
+//   const playlist = await getPlaylist();
+//   const items = playlist.items;
+//   const videosIds = items.map((item: any) => item.contentDetails.videoId);
+//   const fetchUrlWithIds = `https://youtube.googleapis.com/youtube/v3/videos?part=snippet&id=${videosIds.join(
+//     "&id="
+//   )}&key=${YOUTUBE_API_KEY}`;
+//   const res = await fetch(fetchUrlWithIds);
+//   const data = await res.json();
+// //   const filteredData = data.items.filter((item: any) =>
+// //     item.snippet.tags?.includes(tag)
+// //   );
+
+//   return data.items;
+// };
+
+const url =
+  "https://pb21nb4q.api.sanity.io/v2025-03-04/data/query/production?query=*%5B_type+%3D%3D+%22video%22%5D%7B%0A++title%2C%0A++description%2C%0A++url%2C%0A++%22thumbnailUrl%22%3A+thumbnail.asset-%3Eurl%0A%7D";
+
+export const getVideosData = async (): Promise<VideosType> => {
+  const res = await fetch(url);
+  const data = await res.json();
+  return data.result;
+};
