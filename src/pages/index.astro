@@ -4,6 +4,7 @@ import Nav from "../components/Nav.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Portfolio from "../components/Portfolio.astro";
+import Demo from "../components/Demo.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 ---
 
@@ -243,115 +244,7 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
         </div>
       </header>
 
-      <section id="demo" class="demo">
-        <div class="demo_container container">
-          <div class="demo_grid grid center">
-            <div class="demo_txt-box">
-              <div class="sec-ttl_center">
-                <h3 class="demo_txt-title h2">Demonstrativo de Voz</h3>
-
-                <p class="demo_txt-subtitle">
-                  Ouvir exemplos práticos pode ajudar a entender como minha voz
-                  pode fortalecer a mensagem do seu projeto. Os demonstrativos
-                  mostram diferentes estilos e tons para uma visão ampla das
-                  possibilidades.
-                </p>
-              </div>
-              <div class="player-section">
-                <div class="player-wrapper">
-                  <div class="top-bar">
-                    <span>Tocando Agora</span>
-                  </div>
-                  <div class="img-area">
-                    <img
-                      src="./img/microfone.JPG"
-                      alt="audio thumb"
-                      title="audio thumb"
-                      width="300"
-                      height="150"
-                    />
-                  </div>
-                  <div class="song-details">
-                    <p class="name"></p>
-                    <p class="artist"></p>
-                  </div>
-                  <div class="progress-area">
-                    <div class="progress-bar"></div>
-                    <div class="timer">
-                      <span class="current">0:00</span>
-                      <span class="duration"></span>
-                    </div>
-                    <audio id="main-audio" src=""></audio>
-                  </div>
-                  <div class="controls">
-                    <i
-                      id="repeat-plist"
-                      class="material-icons"
-                      title="Playlist Loop">repeat</i
-                    >
-                    <!-- <i id="prev" class='bx bx-skip-previous'></i> -->
-                    <div id="prev" class="demo_block-icon-area">
-                      <img
-                        src="svg/previous.svg"
-                        alt="Ícone Retroceder"
-                        title="Ícone Retroceder"
-                        width="30"
-                        height="30"
-                        class="demo_block-icon"
-                        onload="SVGInject(this)"
-                      />
-                    </div>
-                    <div class="play-pause">
-                      <!-- <i class='bx bx-play'></i> -->
-                      <img
-                        class="demo_block-icon"
-                        alt="play button"
-                        title="play button"
-                        src="svg/play-button.svg"
-                      />
-                      <!-- <img src="svg/play.svg" alt="Ícone Play" title="Ícone Play" width="30" height="30" class="demo_block-icon" onload="SVGInject(this)"> -->
-                    </div>
-                    <!-- <i id="next" class='bx bx-skip-next'></i> -->
-                    <div id="next" class="demo_block-icon-area">
-                      <img
-                        src="svg/skip.svg"
-                        alt="Ícone Avançar"
-                        title="Ícone Retroceder"
-                        width="30"
-                        height="30"
-                        class="demo_block-icon"
-                        onload="SVGInject(this)"
-                      />
-                    </div>
-                    <!-- <i id="more-music" class='bx bxs-playlist'></i> -->
-                  </div>
-                </div>
-                <div class="music-list">
-                  <div class="header">
-                    <div class="row">
-                      <i id="more-music" class="bx bxs-playlist"></i>
-                    </div>
-                    <i id="close" class="bx bx-x"></i>
-                  </div>
-                  <ul></ul>
-                </div>
-
-                <!-- <div class="music-list">
-									<div class="header">
-										<div class="row">
-											<i id="more-music" class='bx bxs-playlist'></i>
-										</div>
-										<i id="close" class='bx bx-x'></i>
-									</div>
-									<ul>
-									</ul>
-								</div> -->
-              </div>
-            </div>
-            <div class="demo_player-box"></div>
-          </div>
-        </div>
-      </section>
+      <Demo />
 
       <Portfolio />
 
@@ -1087,11 +980,6 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 			</div>
 		  </section> -->
       <Footer />
-
-      <script is:inline src="/js/swiper.js"></script>
-      <script is:inline src="/js/main.js"></script>
-      <script is:inline src="/js/music-list.js"></script>
-      <script is:inline src="/js/script.js"></script>
     </main>
   </body>
 </html>
