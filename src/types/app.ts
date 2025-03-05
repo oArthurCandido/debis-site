@@ -1,4 +1,5 @@
 export type VideosType = VideoType[];
+export type AudiosType = AudioType[];
 
 export type VideoType = {
   id: number;
@@ -6,4 +7,15 @@ export type VideoType = {
   description: string;
   url: string;
   thumbnailUrl: string;
+};
+
+export type AudioType = {
+  id: number;
+  title: string;
+  description: string;
+  thumbnail: string;
+  audio: string;
+  position: number;
+  category: [string];
+  tags: [string];
 };

@@ -1,14 +1,10 @@
 ---
 import VideoCard from "./VideoCard.astro";
-import { getVideosData } from "../lib/youtube";
+import { getVideosData, getAudiosData } from "../lib/getData";
 import type { VideoType } from "../types/app";
 
 const videos = await getVideosData();
 ---
-
-<div>
-  {console.log(videos[0].thumbnailUrl)}
-</div>
 
 <div class="portfolio_grid grid center">
   {
