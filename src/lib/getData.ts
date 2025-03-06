@@ -36,7 +36,7 @@ export const getVideosData = async (): Promise<VideosType> => {
 };
 
 const audiosUrl =
-  "https://pb21nb4q.api.sanity.io/v2025-03-06/data/query/production?query=*%5B_type+%3D%3D+%22audio%22%5D%7B%0A++title%2C%0A++description%2C%0A++%22audio%22%3A+audio.asset-%3Eurl%2C%0A++%22thumbnail%22%3A+thumbnail.asset-%3Eurl%2C%0A++++category%2C%0A++++duration%0A%7D";
+  "https://pb21nb4q.api.sanity.io/v2025-03-06/data/query/production?query=*%5B_type+%3D%3D+%22audio%22%5D%7B%0A++title%2C%0A++description%2C%0A++%22audio%22%3A+audio.asset-%3Eurl%2C%0A++%22thumbnail%22%3A+thumbnail.asset-%3Eurl%2C%0A++++category%2C%0A++++duration%2C%0A++++position%0A%7D";
 
 export const getAudiosData = async (): Promise<AudiosType> => {
   const res = await fetch(audiosUrl);

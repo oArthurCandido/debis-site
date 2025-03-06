@@ -3,9 +3,10 @@ import AudioPlayer from "./AudioPlayer.astro";
 import MusicPlayer from "./Player/MusicPlayer";
 // Fetch dos dados da API do Sanity
 import { getVideosData, getAudiosData } from "../lib/getData";
-import type { VideoType } from "../types/app";
+import type { AudiosType } from "../types/app";
 
-const audios = await getAudiosData();
+const audios: AudiosType = await getAudiosData();
+const sortedAudios = audios.sort((a, b) => a.position - b.position);
 ---
 
 <section id="demo" class="demo">
@@ -21,22 +22,11 @@ const audios = await getAudiosData();
           </p>
         </div>
         <!-- <AudioPlayer /> -->
-        <MusicPlayer client:load trackList={audios} />
+        <MusicPlayer client:load trackList={sortedAudios} />
       </div>
       <div class="demo_player-box"></div>
     </div>
   </div>
 </section>
 
-<!-- <script define:vars={{ musicList }}>
-  import { initializePlayer } from '../lib/playerHandler';
-  
-  // Disponibiliza a lista de músicas globalmente
-  window.allMusic = musicList;
-
-  console.log('musicList', musicList); 
-  
-  document.addEventListener('DOMContentLoaded', () => {
-    initializePlayer();
-  });
-</script>  -->
+-->

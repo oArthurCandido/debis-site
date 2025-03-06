@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import styles from "./MusicPlayer.module.css";
 import PlayerControls from "./PlayerControls";
 import PlaylistItem from "./PlaylistItem";
-import { set } from "../../../public/js/cookies";
+// import { set } from "../../../public/js/cookies";
 
 const tracks = [
   { id: 1, name: "Reel - Demonstrativo - Estilos Variados", duration: "1:51" },
