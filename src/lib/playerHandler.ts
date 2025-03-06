@@ -11,7 +11,10 @@ declare global {
   }
 }
 
+
+
 export function initializePlayer() {
+  console.log('window.allMusic', window.allMusic);
   const wrapper = document.querySelector(".player-section");
   if (!wrapper) return;
 

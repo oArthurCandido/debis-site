@@ -1,5 +1,13 @@
 ---
-import AudioPlayer from './AudioPlayer.astro';
+import AudioPlayer from "./AudioPlayer.astro";
+
+// Fetch dos dados da API do Sanity
+const response = await fetch(
+  "https://pb21nb4q.api.sanity.io/v2025-03-05/data/query/production?query=*%5B_type+%3D%3D+%22audio%22%5D%7B%0A++title%2C%0A++description%2C%0A++%22audio%22%3A+audio.asset-%3Eurl%2C%0A++%22thumbnail%22%3A+thumbnail.asset-%3Eurl%2C%0A++++category%0A%7D"
+);
+const data = await response.json();
+const musicList = data.result;
+console.log("musicList", musicList);
 ---
 
 <section id="demo" class="demo">
@@ -9,8 +17,9 @@ import AudioPlayer from './AudioPlayer.astro';
         <div class="sec-ttl_center">
           <h3 class="demo_txt-title h2">Demonstrativo de Voz</h3>
           <p class="demo_txt-subtitle">
-            Ouvir exemplos práticos pode ajudar a entender como minha voz pode fortalecer a mensagem do seu projeto. 
-            Os demonstrativos mostram diferentes estilos e tons para uma visão ampla das possibilidades.
+            Ouvir exemplos práticos pode ajudar a entender como minha voz pode
+            fortalecer a mensagem do seu projeto. Os demonstrativos mostram
+            diferentes estilos e tons para uma visão ampla das possibilidades.
           </p>
         </div>
         <AudioPlayer />
@@ -20,14 +29,15 @@ import AudioPlayer from './AudioPlayer.astro';
   </div>
 </section>
 
-<script>
+<!-- <script define:vars={{ musicList }}>
   import { initializePlayer } from '../lib/playerHandler';
-  import musicList from '../data/music-list.json';
   
   // Disponibiliza a lista de músicas globalmente
   window.allMusic = musicList;
+
+  console.log('musicList', musicList); 
   
   document.addEventListener('DOMContentLoaded', () => {
     initializePlayer();
   });
-</script> 
+</script>  -->
