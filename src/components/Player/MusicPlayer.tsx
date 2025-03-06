@@ -209,6 +209,7 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isSeeking, setIsSeeking] = useState(false);
+  const [volume, setVolume] = useState(50);
 
   // Criamos um ref para armazenar o elemento <audio>
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -233,6 +234,7 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
         });
       }
       await audioRef.current.play();
+      audioRef.current.volume = volume / 100;
       setIsPlaying(true);
     } catch (error) {
       console.error("Playback failed:", error);
@@ -256,28 +258,6 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
   const handlePlayPause = () => {
     isPlaying ? pauseAudio() : playAudio();
   };
-
-  // const handleTrackSelect = (index: number) => {
-  //   stopAudio();
-  //   setActiveTrackIndex(index);
-  //   playAudio();
-  // };
-
-  // const handlePrevTrack = () => {
-  //   stopAudio();
-  //   setActiveTrackIndex((prev) =>
-  //     prev === 0 ? trackList.length - 1 : prev - 1
-  //   );
-  //   playAudio();
-  // };
-
-  // const handleNextTrack = () => {
-  //   stopAudio();
-  //   setActiveTrackIndex((prev) =>
-  //     prev === trackList.length - 1 ? 0 : prev + 1
-  //   );
-  //   playAudio();
-  // };
 
   const handleTrackSelect = async (index: number) => {
     stopAudio();
@@ -318,6 +298,20 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
     setIsSeeking(false);
   };
 
+  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newVolume = Number(e.target.value);
+    setVolume(newVolume);
+    if (audioRef.current) {
+      audioRef.current.volume = newVolume / 100;
+    }
+  };
+
+  // const toggleMute = () => {
+  //   if (!audioRef.current) return;
+  //   setVolume(audioRef.current.volume === 0 ? 50 : 0);
+  //   audioRef.current.volume = audioRef.current.volume === 0 ? 50 : 0;
+  // };
+
   const parseDuration = (time: string): number => {
     const [minutes, seconds] = time.split(":").map(Number);
     return (minutes || 0) * 60 + (seconds || 0);
@@ -332,7 +326,7 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
             (audioRef.current.currentTime / audioRef.current.duration) * 100
           );
         }
-      }, 100);
+      }, 10);
 
       return () => clearInterval(intervalId);
     }
@@ -397,7 +391,7 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
                 onMouseUp={handleSeekRelease}
                 onTouchEnd={handleSeekRelease}
                 value={progress}
-                step={0.01}
+                step={0.001}
                 type="range"
                 min="0"
                 max="100"
@@ -418,6 +412,8 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
               onPlayPause={handlePlayPause}
               onPrevTrack={handlePrevTrack}
               onNextTrack={handleNextTrack}
+              handleVolumeChange={handleVolumeChange}
+              volume={volume}
             />
           </div>
         </section>

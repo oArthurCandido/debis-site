@@ -127,13 +127,46 @@
 
 .controls {
   align-items: center;
-  gap: 100px;
   display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.controlsPlay {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+}
+
+.controlButtonVolume {
+  align-self: self-end;
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.controlButtonVolumeInput {
+  -webkit-appearance: none;
+  background-color: #d60b4a;
+  border-radius: 50px;
+  height: 6px;
+  width: 100px;
+}
+
+.controlButtonVolumeInput::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background-color: #d60b4a;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
 }
 
 @media (width <= 640px) {
   .controls {
-    gap: 50px;
+    /* gap: 50px; */
   }
 }
 
@@ -159,6 +192,11 @@
   border: none;
   cursor: pointer;
   padding: 0;
+  transition: box-shadow 0.7s ease;
+}
+
+.playButtonWrapper:hover {
+  box-shadow: 0 0 20px #d60b4a;
 }
 
 .playButtonGradient {
