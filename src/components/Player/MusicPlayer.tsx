@@ -1,55 +1,369 @@
+// "use client";
+// import React, { useState, useEffect } from "react";
+// import styles from "./MusicPlayer.module.css";
+// import PlayerControls from "./PlayerControls";
+// import PlaylistItem from "./PlaylistItem";
+// import type { AudiosType, AudioType } from "../../types/app";
+// // import { set } from "../../../public/js/cookies";
+
+// interface MusicPlayerProps {
+//   trackList: AudiosType;
+// }
+
+// const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
+//   const [activeTrackIndex, setActiveTrackIndex] = useState(0);
+//   const [isPlaying, setIsPlaying] = useState(false);
+//   const [progress, setProgress] = useState(0);
+
+//   const handleTrackSelect = (index: number) => {
+//     stopAudio();
+//     setActiveTrackIndex(index);
+//     playAudio(index);
+//   };
+
+//   const playAudio = async (audioToPlay: number) => {
+//     try {
+//       const audio = document.getElementById(
+//         `audio-${audioToPlay}`
+//       ) as HTMLAudioElement;
+
+//       // Verifica se o áudio está pronto para tocar
+//       if (audio.readyState < 2) {
+//         // HAVE_CURRENT_DATA
+//         await new Promise((resolve) => {
+//           audio.addEventListener("loadeddata", () => {
+//             resolve(true);
+//           });
+//         });
+//       }
+
+//       // Tenta reproduzir o áudio com tratamento de erro
+//       const playPromise = audio.play();
+//       if (playPromise !== undefined) {
+//         playPromise
+//           .then(() => {
+//             setIsPlaying(true);
+//           })
+//           .catch((error) => {
+//             console.error("Playback failed:", error);
+//             // Se falhar devido à política de autoplay, você pode informar ao usuário
+//             // que precisa de uma interação para iniciar o áudio
+//             setIsPlaying(false);
+//           });
+//       }
+//     } catch (error) {
+//       console.error("Error playing audio:", error);
+//       setIsPlaying(false);
+//     }
+//   };
+
+//   const pauseAudio = (audioToPause: number) => {
+//     const audio = document.getElementById(
+//       `audio-${audioToPause}`
+//     ) as HTMLAudioElement;
+//     audio.pause();
+//     setIsPlaying(false);
+//   };
+
+//   const stopAudio = () => {
+//     const audio = document.getElementById(
+//       `audio-${activeTrackIndex}`
+//     ) as HTMLAudioElement;
+//     audio.pause();
+//     audio.currentTime = 0;
+//     setIsPlaying(false);
+//   };
+
+//   const handlePlayPause = () => {
+//     if (isPlaying) {
+//       pauseAudio(activeTrackIndex);
+//     } else {
+//       playAudio(activeTrackIndex);
+//     }
+//   };
+
+//   const handlePrevTrack = () => {
+//     stopAudio();
+//     setActiveTrackIndex((prev) =>
+//       prev === 0 ? trackList.length - 1 : prev - 1
+//     );
+//     playAudio(
+//       activeTrackIndex === 0 ? trackList.length - 1 : activeTrackIndex - 1
+//     );
+//   };
+
+//   const handleNextTrack = () => {
+//     console.log("handleNextTrack", activeTrackIndex);
+//     stopAudio();
+//     setActiveTrackIndex((prev) =>
+//       prev === trackList.length - 1 ? 0 : prev + 1
+//     );
+//     playAudio(
+//       activeTrackIndex === trackList.length - 1 ? 0 : activeTrackIndex + 1
+//     );
+//   };
+
+//   const handleProgressClick = (e: React.ChangeEvent<HTMLInputElement>) => {
+//     const audio = document.getElementById(
+//       `audio-${activeTrackIndex}`
+//     ) as HTMLAudioElement;
+//     const newTime = Number(e.target.value);
+//     setProgress(newTime);
+//     audio.currentTime = newTime;
+//   };
+
+//   useEffect(() => {
+//     if (isPlaying) {
+//       const intervalId = setInterval(() => {
+//         const audio = document.getElementById(
+//           `audio-${activeTrackIndex}`
+//         ) as HTMLAudioElement;
+//         const newProgress = (audio.currentTime / audio.duration) * 100;
+//         setProgress(newProgress);
+//       }, 100);
+
+//       return () => clearInterval(intervalId);
+//     }
+//   }, [isPlaying, activeTrackIndex]);
+
+//   const activeTrack = trackList[activeTrackIndex];
+
+//   return (
+//     <>
+//       <link
+//         href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;700&display=swap"
+//         rel="stylesheet"
+//       />
+//       <section className={styles.container}>
+//         <section className={styles.playerSection}>
+//           <h2 className={styles.nowPlaying}>Tocando Agora</h2>
+//           <div className={styles.playerCard}>
+//             <img
+//               src={trackList[activeTrackIndex].thumbnail}
+//               alt="Voice artist recording"
+//               className={styles.playerImage}
+//             />
+//             <h3 className={styles.trackTitle}>{activeTrack.title}</h3>
+
+//             {trackList.map((track: AudioType, index: number) => (
+//               <audio
+//                 key={track.title}
+//                 id={`audio-${index}`}
+//                 src={track.audio}
+//                 preload="auto"
+//               ></audio>
+//             ))}
+//             <div className={styles.progressBar}>
+//               <input
+//                 onChange={handleProgressClick}
+//                 value={progress}
+//                 step={0.01}
+//                 type="range"
+//                 min="0"
+//                 max={activeTrack.duration || 1}
+//                 className={styles.progress}
+//                 style={{ width: `${progress}%` }}
+//               ></input>
+//               <span className={styles.time}>0:00</span>
+//               <span className={styles.time}>{activeTrack.duration}</span>
+//             </div>
+//             <PlayerControls
+//               isPlaying={isPlaying}
+//               onPlayPause={handlePlayPause}
+//               onPrevTrack={handlePrevTrack}
+//               onNextTrack={handleNextTrack}
+//             />
+//           </div>
+//         </section>
+//         <section className={styles.playlist}>
+//           {trackList.map((track, index) => (
+//             <PlaylistItem
+//               key={track.title}
+//               name={track.title}
+//               duration={track.duration}
+//               isActive={index === activeTrackIndex}
+//               onClick={() => handleTrackSelect(index)}
+//             />
+//           ))}
+//         </section>
+//       </section>
+//     </>
+//   );
+// };
+
+// export default MusicPlayer;
+
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import styles from "./MusicPlayer.module.css";
 import PlayerControls from "./PlayerControls";
 import PlaylistItem from "./PlaylistItem";
-// import { set } from "../../../public/js/cookies";
+import type { AudiosType, AudioType } from "../../types/app";
 
-const tracks = [
-  { id: 1, name: "Reel - Demonstrativo - Estilos Variados", duration: "1:51" },
-  { id: 2, name: "Natural - Conversado - Descontraído", duration: "0:11" },
-  { id: 3, name: "Descolado - Jovem - Descontraído", duration: "0:30" },
-  { id: 4, name: "Manifesto - Empoderado", duration: "0:32" },
-  { id: 5, name: "Jovem - Feminina - Conversado", duration: "0:45" },
-  { id: 6, name: "Institucional - Conversado", duration: "0:25" },
-  { id: 7, name: "Acolhedor - Maternal - Amiga", duration: "1:13" },
-  { id: 8, name: "Sotaque Neutro - Jovem - Conversado", duration: "0:14" },
-];
+interface MusicPlayerProps {
+  trackList: AudiosType;
+}
 
-const MusicPlayer: React.FC = ({ trackList = tracks }) => {
-  console.log("MusicPlayer mounted", trackList);
+const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
   const [activeTrackIndex, setActiveTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [isSeeking, setIsSeeking] = useState(false);
 
-  const handleTrackSelect = (index: number) => {
-    setActiveTrackIndex(index);
+  // Criamos um ref para armazenar o elemento <audio>
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    // Atualiza o ref com o áudio ativo
+    audioRef.current = document.getElementById(
+      `audio-${activeTrackIndex}`
+    ) as HTMLAudioElement;
+  }, [activeTrackIndex]);
+
+  const playAudio = async () => {
+    if (!audioRef.current) return;
+    try {
+      if (audioRef.current.readyState < 2) {
+        await new Promise((resolve) => {
+          audioRef.current!.addEventListener(
+            "loadeddata",
+            () => resolve(true),
+            { once: true }
+          );
+        });
+      }
+      await audioRef.current.play();
+      setIsPlaying(true);
+    } catch (error) {
+      console.error("Playback failed:", error);
+      setIsPlaying(false);
+    }
+  };
+
+  const pauseAudio = () => {
+    if (!audioRef.current) return;
+    audioRef.current.pause();
+    setIsPlaying(false);
+  };
+
+  const stopAudio = () => {
+    if (!audioRef.current) return;
+    audioRef.current.pause();
+    audioRef.current.currentTime = 0;
     setIsPlaying(false);
   };
 
   const handlePlayPause = () => {
-    console.log("handlePlayPause");
-    setIsPlaying(!isPlaying);
-    const audio = document.getElementById("main-audio") as HTMLAudioElement;
-    if (isPlaying) {
-      console.log("pausing");
-      audio.pause();
-    } else {
-      console.log("playing");
-      audio.play();
+    isPlaying ? pauseAudio() : playAudio();
+  };
+
+  // const handleTrackSelect = (index: number) => {
+  //   stopAudio();
+  //   setActiveTrackIndex(index);
+  //   playAudio();
+  // };
+
+  // const handlePrevTrack = () => {
+  //   stopAudio();
+  //   setActiveTrackIndex((prev) =>
+  //     prev === 0 ? trackList.length - 1 : prev - 1
+  //   );
+  //   playAudio();
+  // };
+
+  // const handleNextTrack = () => {
+  //   stopAudio();
+  //   setActiveTrackIndex((prev) =>
+  //     prev === trackList.length - 1 ? 0 : prev + 1
+  //   );
+  //   playAudio();
+  // };
+
+  const handleTrackSelect = async (index: number) => {
+    stopAudio();
+    setActiveTrackIndex(index);
+    setProgress(0); // Reseta a barra de progresso
+    setTimeout(() => playAudio(), 0); // Aguarda atualização do estado
+  };
+
+  const handlePrevTrack = async () => {
+    stopAudio();
+    setActiveTrackIndex((prev) =>
+      prev === 0 ? trackList.length - 1 : prev - 1
+    );
+    setProgress(0);
+    setTimeout(() => playAudio(), 0);
+  };
+
+  const handleNextTrack = async () => {
+    stopAudio();
+    setActiveTrackIndex((prev) =>
+      prev === trackList.length - 1 ? 0 : prev + 1
+    );
+    setProgress(0);
+    setTimeout(() => playAudio(), 1);
+  };
+
+  // Captura a interação do usuário com a barra de progresso
+  const handleProgressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newTime = Number(e.target.value);
+    setProgress(newTime);
+    setIsSeeking(true);
+  };
+
+  // Quando o usuário solta a barra de progresso
+  const handleSeekRelease = () => {
+    if (!audioRef.current) return;
+    audioRef.current.currentTime = (progress / 100) * audioRef.current.duration;
+    setIsSeeking(false);
+  };
+
+  const parseDuration = (time: string): number => {
+    const [minutes, seconds] = time.split(":").map(Number);
+    return (minutes || 0) * 60 + (seconds || 0);
+  };
+
+  // Atualiza a barra de progresso automaticamente (exceto se o usuário estiver arrastando)
+  useEffect(() => {
+    if (isPlaying && !isSeeking) {
+      const intervalId = setInterval(() => {
+        if (audioRef.current && audioRef.current.duration) {
+          setProgress(
+            (audioRef.current.currentTime / audioRef.current.duration) * 100
+          );
+        }
+      }, 100);
+
+      return () => clearInterval(intervalId);
     }
+  }, [isPlaying, isSeeking]);
+
+  useEffect(() => {
+    if (!audioRef.current) return;
+
+    const handleTrackEnd = () => {
+      handleNextTrack(); // Avança para a próxima faixa automaticamente
+    };
+
+    audioRef.current.addEventListener("ended", handleTrackEnd);
+
+    return () => {
+      audioRef.current?.removeEventListener("ended", handleTrackEnd);
+    };
+  }, [activeTrackIndex]);
+
+  const activeTrack = {
+    ...trackList[activeTrackIndex],
+    duration_number:
+      Number(parseDuration(trackList[activeTrackIndex].duration)) || 0, // Converte e trata valores inválidos
   };
 
-  const handlePrevTrack = () => {
-    setActiveTrackIndex((prev) => (prev === 0 ? tracks.length - 1 : prev - 1));
-    setIsPlaying(true);
+  // Função para formatar tempo (ex: 1:23)
+  const formatTime = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${minutes}:${secs.toString().padStart(2, "0")}`;
   };
-
-  const handleNextTrack = () => {
-    setActiveTrackIndex((prev) => (prev === tracks.length - 1 ? 0 : prev + 1));
-    setIsPlaying(true);
-  };
-
-  const activeTrack = trackList[activeTrackIndex];
 
   return (
     <>
@@ -62,18 +376,43 @@ const MusicPlayer: React.FC = ({ trackList = tracks }) => {
           <h2 className={styles.nowPlaying}>Tocando Agora</h2>
           <div className={styles.playerCard}>
             <img
-              src={trackList[activeTrackIndex].thumbnail}
-              alt="Voice artist recording"
+              src={activeTrack.thumbnail}
+              alt={activeTrack.title}
               className={styles.playerImage}
             />
             <h3 className={styles.trackTitle}>{activeTrack.title}</h3>
-            <audio id="main-audio" src={activeTrack.audio}>
-              Hello
-            </audio>
+
+            {trackList.map((track: AudioType, index: number) => (
+              <audio
+                key={track.title}
+                id={`audio-${index}`}
+                src={track.audio}
+                preload="auto"
+              ></audio>
+            ))}
+
             <div className={styles.progressBar}>
-              <span className={styles.time}>0:00</span>
-              <span className={styles.time}>{activeTrack.duration}</span>
+              <input
+                onChange={handleProgressChange}
+                onMouseUp={handleSeekRelease}
+                onTouchEnd={handleSeekRelease}
+                value={progress}
+                step={0.01}
+                type="range"
+                min="0"
+                max="100"
+                className={styles.progress}
+              />
+              <span className={styles.time}>
+                {progress
+                  ? formatTime((progress * activeTrack.duration_number) / 100)
+                  : "0:00"}
+              </span>
+              <span className={styles.time}>
+                {formatTime(activeTrack.duration_number)}
+              </span>
             </div>
+
             <PlayerControls
               isPlaying={isPlaying}
               onPlayPause={handlePlayPause}
@@ -82,6 +421,7 @@ const MusicPlayer: React.FC = ({ trackList = tracks }) => {
             />
           </div>
         </section>
+
         <section className={styles.playlist}>
           {trackList.map((track, index) => (
             <PlaylistItem
