@@ -16,6 +16,7 @@ export type AudioType = {
   thumbnail: string;
   audio: string;
   position: number;
+  duration: string;
   category: [string];
   tags: [string];
 };
