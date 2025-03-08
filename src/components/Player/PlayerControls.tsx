@@ -19,9 +19,7 @@ const PlayerControls: React.FC<PlayerControlsProps> = ({
   onNextTrack,
   handleVolumeChange,
 }) => {
-  useEffect(() => {
-    console.log("PlayerControls mounted");
-  }, []);
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   return (
     <div className={styles.controls}>
       <div className={styles.controlsPlay}>
@@ -115,22 +113,24 @@ const PlayerControls: React.FC<PlayerControlsProps> = ({
           </svg>
         </button>
       </div>
-      <div className={styles.controlButtonVolume}>
-        {volume > 0 ? (
-          <RxSpeakerLoud size={20} color="#d60b4a" />
-        ) : (
-          <RxSpeakerOff size={20} color="#d60b4a" />
-        )}
-        <input
-          onChange={handleVolumeChange}
-          value={volume}
-          step={0.001}
-          type="range"
-          min="0"
-          max="100"
-          className={styles.controlButtonVolumeInput}
-        />
-      </div>
+      {!isMobile && (
+        <div className={styles.controlButtonVolume}>
+          {volume > 0 ? (
+            <RxSpeakerLoud size={20} color="#d60b4a" />
+          ) : (
+            <RxSpeakerOff size={20} color="#d60b4a" />
+          )}
+          <input
+            onChange={handleVolumeChange}
+            value={volume}
+            step={0.001}
+            type="range"
+            min="0"
+            max="100"
+            className={styles.controlButtonVolumeInput}
+          />
+        </div>
+      )}
     </div>
   );
 };

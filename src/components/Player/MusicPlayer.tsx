@@ -221,25 +221,10 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
     ) as HTMLAudioElement;
   }, [activeTrackIndex]);
 
-  const playAudio = async () => {
+  const playAudio = () => {
     if (!audioRef.current) return;
-    try {
-      if (audioRef.current.readyState < 2) {
-        await new Promise((resolve) => {
-          audioRef.current!.addEventListener(
-            "loadeddata",
-            () => resolve(true),
-            { once: true }
-          );
-        });
-      }
-      await audioRef.current.play();
-      audioRef.current.volume = volume / 100;
-      setIsPlaying(true);
-    } catch (error) {
-      console.error("Playback failed:", error);
-      setIsPlaying(false);
-    }
+    audioRef.current.play();
+    setIsPlaying(true);
   };
 
   const pauseAudio = () => {
@@ -256,6 +241,7 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
   };
 
   const handlePlayPause = () => {
+    console.log("handlePlayPause", isPlaying);
     isPlaying ? pauseAudio() : playAudio();
   };
 
@@ -306,12 +292,6 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
     }
   };
 
-  // const toggleMute = () => {
-  //   if (!audioRef.current) return;
-  //   setVolume(audioRef.current.volume === 0 ? 50 : 0);
-  //   audioRef.current.volume = audioRef.current.volume === 0 ? 50 : 0;
-  // };
-
   const parseDuration = (time: string): number => {
     const [minutes, seconds] = time.split(":").map(Number);
     return (minutes || 0) * 60 + (seconds || 0);
@@ -343,6 +323,27 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
 
     return () => {
       audioRef.current?.removeEventListener("ended", handleTrackEnd);
+    };
+  }, [activeTrackIndex]);
+
+  useEffect(() => {
+    if (!audioRef.current) return;
+
+    const handleCanPlayThrough = () => {
+      if (isPlaying) {
+        audioRef
+          .current!.play()
+          .catch((error) => console.warn("Safari autoplay issue:", error));
+      }
+    };
+
+    audioRef.current.addEventListener("canplaythrough", handleCanPlayThrough);
+
+    return () => {
+      audioRef.current?.removeEventListener(
+        "canplaythrough",
+        handleCanPlayThrough
+      );
     };
   }, [activeTrackIndex]);
 
@@ -381,7 +382,7 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
                 key={track.title}
                 id={`audio-${index}`}
                 src={track.audio}
-                preload="auto"
+                preload="metadata"
               ></audio>
             ))}
 
@@ -396,6 +397,9 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({ trackList }) => {
                 min="0"
                 max="100"
                 className={styles.progress}
+                style={{
+                  background: `linear-gradient(to right, #4d003e 3%, #4d003e ${progress}%, #d60b4a ${progress}%, #d60b4a 100%)`,
+                }}
               />
               <span className={styles.time}>
                 {progress

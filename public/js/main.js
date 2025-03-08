@@ -271,7 +271,9 @@ const headerPlayPauseButton = headerWrapper.querySelector(".header-play-pause");
 const progressEl = document.querySelector('input[type="range"]');
 const heroProgressBar = document.querySelector(".hero-progress-bar");
 let mouseDownOnSlider = false;
-
+let demoBlock = "demo_block-icon";
+let srcPlay = "svg/play-button.svg";
+let srcPause = "svg/pause.svg";
 // Função Play
 function headerPlayMusic() {
   headerWrapper.classList.remove("paused");
