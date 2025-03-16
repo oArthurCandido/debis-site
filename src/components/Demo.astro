@@ -6,7 +6,7 @@ import { getVideosData, getAudiosData } from "../lib/getData";
 import type { AudiosType } from "../types/app";
 
 const audios: AudiosType = await getAudiosData();
-const sortedAudios = audios.sort((a, b) => a.position - b.position);
+
 ---
 
 <section id="demo" class="demo">
@@ -22,7 +22,7 @@ const sortedAudios = audios.sort((a, b) => a.position - b.position);
           </p>
         </div>
         <!-- <AudioPlayer /> -->
-        <MusicPlayer client:load trackList={sortedAudios} />
+        <MusicPlayer client:load trackList={audios} />
       </div>
       <div class="demo_player-box"></div>
     </div>
