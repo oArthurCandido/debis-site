@@ -1,5 +1,6 @@
-
-
+window.addEventListener('musicDataLoaded', () =>{
+    console.log('script.js');
+    console.log('allMusic', window.allMusic);  
 // Seleciona todas as tags ou elementos necessários
 const wrapper = document.querySelector(".player-section"),
 
@@ -29,10 +30,10 @@ window.addEventListener("load", ()=> {
 
 // Função que realiza o carregamento da Música
 function loadMusic(indexNumb) {
-    musicName.innerText = allMusic[indexNumb - 1].name;
-    musicArtist.innerText = allMusic[indexNumb - 1].artist;
-    musicImage.src = `img/${allMusic[indexNumb - 1].img}.jpg`;
-    mainAudio.src = `audio/${allMusic[indexNumb - 1].src}.mp3`;
+    musicName.innerText = window.allMusic[indexNumb - 1].name;
+    musicArtist.innerText = window.allMusic[indexNumb - 1].artist;
+    musicImage.src = `img/${window.allMusic[indexNumb - 1].img}.jpg`;
+    mainAudio.src = `audio/${window.allMusic[indexNumb - 1].src}.mp3`;
 }
 
 let demoBlock = "demo_block-icon";
@@ -59,7 +60,7 @@ function previousMusic() {
     // Decrementa -1 no index da música
     musicIndex--;
     // Se musicIndex for menor que 1, então musicIndex terá o comprimento do array para que a última música seja reproduzida
-    musicIndex < 1 ? musicIndex = allMusic.length : musicIndex = musicIndex;
+    musicIndex < 1 ? musicIndex = window.allMusic.length : musicIndex = musicIndex;
     loadMusic(musicIndex);
     playMusic();
     playingNow();
@@ -70,7 +71,7 @@ function nextMusic() {
     // Incrementa +1 no index da música
     musicIndex++;
     // Se musicIndex for maior do que o comprimento do total de músicas, então a musicIndex voltará para a primeira música
-    musicIndex > allMusic.length ? musicIndex = 1 : musicIndex = musicIndex;
+    musicIndex > window.allMusic.length ? musicIndex = 1 : musicIndex = musicIndex;
     loadMusic(musicIndex);
     playMusic();
     playingNow();
@@ -177,9 +178,9 @@ mainAudio.addEventListener("ended", ()=> {
             break;
         case "shuffle": // Caso o ícone seja shuffle, mudar para repeat
         // Gerando índice aleatório entre a faixa máxima de comprimento da matriz
-            let randIndex = Math.floor((Math.random() * allMusic.length) + 1); 
+            let randIndex = Math.floor((Math.random() * window.allMusic.length) + 1); 
             do {
-                randIndex = Math.floor((Math.random() * allMusic.length) + 1); // Este loop será executado até o próximo número aleatório não ser o mesmo do índice de música atual
+                randIndex = Math.floor((Math.random() * window.allMusic.length) + 1); // Este loop será executado até o próximo número aleatório não ser o mesmo do índice de música atual
             } while(musicIndex == randIndex); // Passa randIndex para musicIndex, então a música tocará no modo aleatório
             musicIndex = randIndex;
             loadMusic(musicIndex);
@@ -201,20 +202,20 @@ hideMusicButton.addEventListener("click", ()=> {
 const ulTag = wrapper.querySelector("ul");
 
 // Cria <li> de acordo com o comprimento do array (Exibindo a Lista de Música)
-for (let i = 0; i < allMusic.length; i++) {
+for (let i = 0; i < window.allMusic.length; i++) {
     // Passando o nome da música e artista do array para a li
     let liTag = `<li li-index="${i + 1}">
                     <div class="row">
-                        <span>${allMusic[i].name}</span>
+                        <span>${window.allMusic[i].name}</span>
                         
                     </div>
-                    <audio class="${allMusic[i].src}" src="audio/${allMusic[i].src}.mp3"></audio>
-                    <span id="${allMusic[i].src}" class="audio-duration">3:40</span>
+                    <audio class="${window.allMusic[i].src}" src="${window.allMusic[i].src}"></audio>
+                    <span id="${window.allMusic[i].src}" class="audio-duration">3:40</span>
                 </li>`;
         ulTag.insertAdjacentHTML("beforeend", liTag);
         
-        let liAudioDuration = ulTag.querySelector(`#${allMusic[i].src}`);
-        let liAudioTag = ulTag.querySelector(`.${allMusic[i].src}`);
+        let liAudioDuration = ulTag.querySelector(`#${window.allMusic[i].src}`);
+        let liAudioTag = ulTag.querySelector(`.${window.allMusic[i].src}`);
 
         liAudioTag.addEventListener("loadeddata", ()=> {
             let audioDuration = liAudioTag.duration;
@@ -263,3 +264,4 @@ function clicked(element) {
     playMusic();
     playingNow();
 }
+});

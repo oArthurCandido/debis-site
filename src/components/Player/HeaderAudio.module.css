@@ -1,0 +1,67 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(77, 0, 62, 0.05);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 356px;
+  margin-top: 16px;
+}
+
+.playPauseButton {
+
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+@media(min-width: 768px) {
+  .playPauseButton:hover {
+  background-color: #d60b4a;
+}
+}
+
+.progressContainer {
+  flex-grow: 1;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.progressBar {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+.progressBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d60b4a;
+  cursor: pointer;
+}
+
+.progressBar::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d60b4a;
+  cursor: pointer;
+  border: none;
+}

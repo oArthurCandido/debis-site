@@ -1,0 +1,77 @@
+---
+
+---
+
+<div class="player-section">
+  <div class="player-wrapper">
+    <div class="top-bar">
+      <span>Tocando Agora</span>
+    </div>
+    <div class="img-area">
+      <img
+        src="./img/microfone.jpg"
+        alt="audio thumb"
+        title="audio thumb"
+        width="300"
+        height="150"
+      />
+    </div>
+    <div class="song-details">
+      <p class="name"></p>
+      <p class="artist"></p>
+    </div>
+    <div class="progress-area">
+      <div class="progress-bar"></div>
+      <div class="timer">
+        <span class="current">0:00</span>
+        <span class="duration"></span>
+      </div>
+      <audio id="main-audio" src=""></audio>
+    </div>
+    <div class="controls">
+      <i id="repeat-plist" class="material-icons" title="Playlist Loop"
+        >repeat</i
+      >
+      <div id="prev" class="demo_block-icon-area">
+        <img
+          src="svg/previous.svg"
+          alt="Ícone Retroceder"
+          title="Ícone Retroceder"
+          width="30"
+          height="30"
+          class="demo_block-icon"
+          onload="SVGInject(this)"
+        />
+      </div>
+      <div class="play-pause">
+        <img
+          class="demo_block-icon"
+          alt="play button"
+          title="play button"
+          src="svg/play-button.svg"
+        />
+      </div>
+      <div id="next" class="demo_block-icon-area">
+        <img
+          src="svg/skip.svg"
+          alt="Ícone Avançar"
+          title="Ícone Retroceder"
+          width="30"
+          height="30"
+          class="demo_block-icon"
+          onload="SVGInject(this)"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="music-list">
+    <div class="header">
+      <div class="row">
+        <i id="more-music" class="bx bxs-playlist"></i>
+      </div>
+      <i id="close" class="bx bx-x"></i>
+    </div>
+    <ul></ul>
+  </div>
+</div>
+

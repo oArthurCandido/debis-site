@@ -1,0 +1,30 @@
+---
+import AudioPlayer from "./AudioPlayer.astro";
+import MusicPlayer from "./Player/MusicPlayer";
+// Fetch dos dados da API do Sanity
+import { getVideosData, getAudiosData } from "../lib/getData";
+import type { AudiosType } from "../types/app";
+
+const audios: AudiosType = await getAudiosData();
+
+---
+
+<section id="demo" class="demo">
+  <div class="demo_container container">
+    <div class="demo_grid grid center">
+      <div class="demo_txt-box">
+        <div class="sec-ttl_center">
+          <h3 class="demo_txt-title h2">Demonstrativo de Voz</h3>
+          <p class="demo_txt-subtitle">
+            Ouvir exemplos práticos pode ajudar a entender como minha voz pode
+            fortalecer a mensagem do seu projeto. Os demonstrativos mostram
+            diferentes estilos e tons para uma visão ampla das possibilidades.
+          </p>
+        </div>
+        <!-- <AudioPlayer /> -->
+        <MusicPlayer client:load trackList={audios} />
+      </div>
+      <div class="demo_player-box"></div>
+    </div>
+  </div>
+</section>

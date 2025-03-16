@@ -264,63 +264,65 @@ initializeGalleryLightbox('classe_galeria-pai', 'classe_galeria-link');*/
 
 // HEADER PLAY AUDIO
 
-const headerWrapper = document.querySelector(".header-wrapper");
+// const headerWrapper = document.querySelector(".header-wrapper");
 
-const headerAudio = document.getElementById("header-audio");
-const headerPlayPauseButton = headerWrapper.querySelector(".header-play-pause");
-const progressEl = document.querySelector('input[type="range"]');
-const heroProgressBar = document.querySelector(".hero-progress-bar");
-let mouseDownOnSlider = false;
+// const headerAudio = document.getElementById("header-audio");
+// const headerPlayPauseButton = headerWrapper.querySelector(".header-play-pause");
+// const progressEl = document.querySelector('input[type="range"]');
+// const heroProgressBar = document.querySelector(".hero-progress-bar");
+// let mouseDownOnSlider = false;
+// let demoBlock = "demo_block-icon";
+// let srcPlay = "svg/play-button.svg";
+// let srcPause = "svg/pause.svg";
+// // Função Play
+// function headerPlayMusic() {
+//   headerWrapper.classList.remove("paused");
+//   headerPlayPauseButton.innerHTML = `<img class=${demoBlock} src=${srcPause}>`;
+//   headerAudio.play();
+//   pauseMusic();
+// }
 
-// Função Play
-function headerPlayMusic() {
-  headerWrapper.classList.remove("paused");
-  headerPlayPauseButton.innerHTML = `<img class=${demoBlock} src=${srcPause}>`;
-  headerAudio.play();
-  pauseMusic();
-}
+// function headerPauseMusic() {
+//   headerWrapper.classList.add("paused");
+//   headerPlayPauseButton.innerHTML = `<img class=${demoBlock} src=${srcPlay}>`;
+//   headerAudio.pause();
+// }
 
-function headerPauseMusic() {
-  headerWrapper.classList.add("paused");
-  headerPlayPauseButton.innerHTML = `<img class=${demoBlock} src=${srcPlay}>`;
-  headerAudio.pause();
-}
+// headerPlayPauseButton.addEventListener("click", () => {
+//   const isMusicPause = headerWrapper.classList.contains("paused");
 
-headerPlayPauseButton.addEventListener("click", () => {
-  const isMusicPause = headerWrapper.classList.contains("paused");
+//   // Se isMusicPaused for verdadeiro, chamar função headerPauseMusic(), senão chamar função headerPlayMusic()
+//   isMusicPause ? headerPlayMusic() : headerPauseMusic();
+// });
 
-  // Se isMusicPaused for verdadeiro, chamar função headerPauseMusic(), senão chamar função headerPlayMusic()
-  isMusicPause ? headerPlayMusic() : headerPauseMusic();
-});
+// headerAudio.addEventListener("loadeddata", () => {
+//   progressEl.value = 0;
+// });
+// headerAudio.addEventListener("timeupdate", () => {
+//   if (!mouseDownOnSlider) {
+//     progressEl.value = (headerAudio.currentTime / headerAudio.duration) * 100;
+//     heroProgressBar.style.width = `${progressEl.value / 2.08}%`;
+//   }
+// });
+// headerAudio.addEventListener("ended", () => {
+//   headerPlayPauseButton.innerHTML = `<img class=${demoBlock} src=${srcPlay}>`;
+//   headerAudio.currentTime = 0;
+//   headerWrapper.classList.add("paused");
+// });
 
-headerAudio.addEventListener("loadeddata", () => {
-  progressEl.value = 0;
-});
-headerAudio.addEventListener("timeupdate", () => {
-  if (!mouseDownOnSlider) {
-    progressEl.value = (headerAudio.currentTime / headerAudio.duration) * 100;
-    heroProgressBar.style.width = `${progressEl.value / 2.08}%`;
-  }
-});
-headerAudio.addEventListener("ended", () => {
-  headerPlayPauseButton.innerHTML = `<img class=${demoBlock} src=${srcPlay}>`;
-  headerAudio.currentTime = 0;
-  headerWrapper.classList.add("paused");
-});
+// //   headerPlayPauseButton.addEventListener("click", () => {
+// //     headerAudio.paused ? headerAudio.play() : headerAudio.pause();
+// //     headerPlayPauseButton.textContent = headerAudio.paused ? "▶️" : "⏸️";
+// //   });
 
-//   headerPlayPauseButton.addEventListener("click", () => {
-//     headerAudio.paused ? headerAudio.play() : headerAudio.pause();
-//     headerPlayPauseButton.textContent = headerAudio.paused ? "▶️" : "⏸️";
-//   });
-
-progressEl.addEventListener("change", () => {
-  const pct = progressEl.value / 100;
-  headerAudio.currentTime = (headerAudio.duration || 0) * pct;
-  heroProgressBar.style.width = `${progressEl.value / 2}%`;
-});
-progressEl.addEventListener("mousedown", () => {
-  mouseDownOnSlider = true;
-});
-progressEl.addEventListener("mouseup", () => {
-  mouseDownOnSlider = false;
-});
+// progressEl.addEventListener("change", () => {
+//   const pct = progressEl.value / 100;
+//   headerAudio.currentTime = (headerAudio.duration || 0) * pct;
+//   heroProgressBar.style.width = `${progressEl.value / 2}%`;
+// });
+// progressEl.addEventListener("mousedown", () => {
+//   mouseDownOnSlider = true;
+// });
+// progressEl.addEventListener("mouseup", () => {
+//   mouseDownOnSlider = false;
+// });
