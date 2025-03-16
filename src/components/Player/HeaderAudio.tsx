@@ -128,6 +128,7 @@
 import React, { useState, useEffect } from "react";
 import { useHeaderAudio } from "./AudioContext";
 import styles from "./HeaderAudio.module.css";
+import { FaPlay, FaPause } from "react-icons/fa";
 
 interface HeaderAudioProps {
   audioSrc: string;
@@ -164,7 +165,7 @@ const HeaderAudio: React.FC<HeaderAudioProps> = ({ audioSrc, className = "" }) =
         onClick={togglePlayPause}
         className={styles.playPauseButton}
       >
-        {isPlaying ? "⏸" : "▶"}
+        {isPlaying ? <FaPause size={20} color="#ffffff" /> : <FaPlay size={20} color="#ffffff" />}
       </button>
       
       <div className={styles.progressContainer}>
