@@ -1,5 +1,7 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
+import { AudioProvider } from '../components/Player/AudioContext';
+import HeaderAudio from '../components/Player/HeaderAudio';
 import Nav from "../components/Nav.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -51,6 +53,7 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 		<Footer />
 	</body> -->
   <body>
+    <AudioProvider client:load>
     <div class="spinner-container">
       <div class="spinner"></div>
     </div>
@@ -215,7 +218,7 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
               </span>
             </a>
 
-            <div class="hero_support-area box header-wrapper paused">
+            <!-- <div class="hero_support-area box header-wrapper paused">
               <audio id="header-audio" src="audio/header.mp3"></audio>
               <div class="hero_input_box box">
                 <div class="header-play-pause">
@@ -225,7 +228,7 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
                     src="svg/play-button.svg"
                   />
                 </div>
-                <!-- <button class="header-play-pause">▶️</button> -->
+               
                 <div class="input_wrapper">
                   <input
                     type="range"
@@ -239,7 +242,11 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
                   <span class="hero-progress-bar"></span>
                 </div>
               </div>
-            </div>
+            </div> -->
+            <HeaderAudio 
+            audioSrc="audio/header.mp3" 
+            client:load 
+          />
           </div>
         </div>
       </header>
@@ -981,5 +988,6 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 		  </section> -->
       <Footer />
     </main>
+  </AudioProvider>
   </body>
 </html>

@@ -1,6 +1,8 @@
 import React, { useEffect } from "react";
 import styles from "./MusicPlayer.module.css";
-import { RxSpeakerLoud, RxSpeakerOff } from "react-icons/rx";
+import { RxSpeakerLoud, RxSpeakerOff, RxPlay } from "react-icons/rx";
+import { FaPlay, FaBackwardStep  } from "react-icons/fa6";
+import { FaStepBackward, FaStepForward } from "react-icons/fa";
 
 interface PlayerControlsProps {
   isPlaying: boolean;
@@ -44,6 +46,7 @@ const PlayerControls: React.FC<PlayerControlsProps> = ({
               fill="#FF8500"
             ></path>
           </svg>
+          {/* <FaBackwardStep  size={32} color="#FF8500" /> */}
         </button>
         <button
           className={styles.playButtonWrapper}
@@ -63,30 +66,31 @@ const PlayerControls: React.FC<PlayerControlsProps> = ({
                 <rect x="9" y="2" width="4" height="12" rx="1" fill="white" />
               </svg>
             ) : (
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 17 17"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g clipPath="url(#clip0_1_910)">
-                  <path
-                    d="M4.28357 0.402836C2.84108 -0.424597 1.6716 0.253246 1.6716 1.91563V14.1833C1.6716 15.8473 2.84108 16.5243 4.28357 15.6977L15.0061 9.54834C16.4491 8.72062 16.4491 7.37958 15.0061 6.55205L4.28357 0.402836Z"
-                    fill="white"
-                  ></path>
-                </g>
-                <defs>
-                  <clipPath id="clip0_1_910">
-                    <rect
-                      width="16"
-                      height="16"
-                      fill="white"
-                      transform="translate(0.880005 0.0500488)"
-                    ></rect>
-                  </clipPath>
-                </defs>
-              </svg>
+              // <svg
+              //   width="17"
+              //   height="17"
+              //   viewBox="0 0 17 17"
+              //   fill="none"
+              //   xmlns="http://www.w3.org/2000/svg"
+              // >
+              //   <g clipPath="url(#clip0_1_910)">
+              //     <path
+              //       d="M4.28357 0.402836C2.84108 -0.424597 1.6716 0.253246 1.6716 1.91563V14.1833C1.6716 15.8473 2.84108 16.5243 4.28357 15.6977L15.0061 9.54834C16.4491 8.72062 16.4491 7.37958 15.0061 6.55205L4.28357 0.402836Z"
+              //       fill="white"
+              //     ></path>
+              //   </g>
+              //   <defs>
+              //     <clipPath id="clip0_1_910">
+              //       <rect
+              //         width="16"
+              //         height="16"
+              //         fill="white"
+              //         transform="translate(0.880005 0.0500488)"
+              //       ></rect>
+              //     </clipPath>
+              //   </defs>
+              // </svg>
+              <FaPlay size={20} color="#ffffff" />
             )}
           </div>
         </button>
@@ -111,6 +115,7 @@ const PlayerControls: React.FC<PlayerControlsProps> = ({
               fill="#FF8500"
             ></path>
           </svg>
+          {/* <FaStepForward size={20} color="#FF8500" /> */}
         </button>
       </div>
       {!isMobile && (
