@@ -15,130 +15,12 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
   <head>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
   </head>
-  <!-- <body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body> -->
   <body>
     <AudioProvider client:load>
     <div class="spinner-container">
       <div class="spinner"></div>
     </div>
     <main id="content">
-      <!-- <div class="scroll-watcher">oi</div> -->
-      <!-- <nav class="nav w-100">
-        <div class="nav_container container box v-center beetween">
-          <a href="/" title="Home" class="nav_logo-link d-block">
-            <span class="logo_bg_area"></span>
-            <img
-              src="img/horizontal-outline-branco.png"
-              alt="Debis Candido"
-              title="Debis Candido"
-              width="300"
-              height="132"
-              class="nav_logo d-block white_nav_logo"
-            />
-            <img
-              src="img/logo.png"
-              alt="Debis Candido"
-              title="Debis Candido"
-              width="300"
-              height="132"
-              class="nav_logo d-block color_nav_logo"
-              style="display: none"
-              loading="lazy"
-            />
-          </a>
-          <ul class="nav_menu-list box center">
-            <li class="nav_menu-item">
-              <a href="#demo" class="nav_menu_link">Demo</a>
-            </li>
-            <li class="nav_menu-item">
-              <a href="#portfolio" class="nav_menu_link">Jobs</a>
-            </li>
-            <li class="nav_menu-item">
-              <a href="#benefits" class="nav_menu_link">Vantagens</a>
-            </li>
-            <li class="nav_menu-item">
-              <a href="#testimony" class="nav_menu_link">Opinião</a>
-            </li>
-            <li class="nav_menu-item">
-              <a href="#process" class="nav_menu_link">Processo</a>
-            </li>
-            <li class="nav_menu-item">
-              <a href="#about" class="nav_menu_link">Sobre</a>
-            </li>
-            <li class="nav_menu-item">
-              <a href="/blog" class="nav_menu_link">Blog</a>
-            </li>
-            <li class="nav_menu-item">
-              <a
-                href="https://wa.me/5511994406872?text=Oi%20D%C3%A9bis!%20Quero%20saber%20mais%20sobre%20seu%20trabalho."
-                title="Form de Contato Débis Candido"
-                class="nav_btn d-block tt-upper f-2 tr-5s"
-                target="_blank"
-              >
-                <img
-                  src="svg/whatsapp.svg"
-                  alt="Telefone"
-                  title="Telefone"
-                  width="16"
-                  height="16"
-                  class="nav_btn-icon"
-                  onload="SVGInject(this)"
-                />
-                (11) 99440-6872
-              </a>
-            </li>
-          </ul>
-
-          <button
-            type="button"
-            id="nav_hamburguer-menu"
-            aria-labelledby="main-menu"
-            class="nav_hamburguer-menu"
-            title="Abrir Menu"
-            aria-label="Abrir Menu"
-          >
-            <span class="nav_hamburguer-menu-dash menu_dash-one"></span>
-            <span class="nav_hamburguer-menu-dash menu_dash-two"></span>
-            <span class="nav_hamburguer-menu-dash menu_dash-three"></span>
-          </button>
-        </div>
-      </nav> -->
       <Nav />
       <header class="hero" id="inicio">
         <div class="hero_bg-area">
@@ -217,32 +99,6 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
                 />
               </span>
             </a>
-
-            <!-- <div class="hero_support-area box header-wrapper paused">
-              <audio id="header-audio" src="audio/header.mp3"></audio>
-              <div class="hero_input_box box">
-                <div class="header-play-pause">
-                  <img
-                    class="demo_block-icon"
-                    alt="play button"
-                    src="svg/play-button.svg"
-                  />
-                </div>
-               
-                <div class="input_wrapper">
-                  <input
-                    type="range"
-                    value="0"
-                    min="0"
-                    max="100"
-                    step="1"
-                    class="hero_player_input"
-                    aria-label="Progress Bar"
-                  />
-                  <span class="hero-progress-bar"></span>
-                </div>
-              </div>
-            </div> -->
             <HeaderAudio 
             audioSrc="audio/header.mp3" 
             client:load 
@@ -449,32 +305,6 @@ import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
                   </p>
                 </div>
               </div>
-
-              <!-- <div class="benefits_item box">
-					<div class="benefits_item-icon-area">
-					  <img
-						src="svg/corrente.svg"
-						alt="Organização Financeira"
-						title="Organização Financeira"
-						width="40"
-						height="40"
-						class="benefits_item-icon"
-						onload="SVGInject(this)"
-					  />
-					</div>
-	
-					<div class="benefits_item-txt-area">
-					  <h4 class="benefits_item-title">
-						Estilo de transmissão autêntico:
-					  </h4>
-	
-					  <p class="benefits_item-txt">
-						Com um estilo autêntico você diferencia e personifica sua
-						marca.
-					  </p>
-					</div>
-				  </div> -->
-
               <a
                 href="https://wa.me/5511994406872?text=Oi%20D%C3%A9bis!%20Quero%20saber%20mais%20sobre%20seu%20trabalho."
                 title="Form Contato Debis Candido"
