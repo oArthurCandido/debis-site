@@ -182,8 +182,8 @@ section {
 }
 
 /*****************************************
-	*************** CONTAINER **************** 
-	*****************************************/
+*************** CONTAINER **************** 
+*****************************************/
 
 .container {
   width: 100%;
@@ -211,8 +211,8 @@ section {
 }
 
 /*****************************************
-	**************** TYPE ******************** 
-	*****************************************/
+**************** TYPE ******************** 
+*****************************************/
 
 html,
 body,
@@ -417,8 +417,8 @@ li {
 }
 
 /*****************************************
-	**************** FORM ********************
-	*****************************************/
+**************** FORM ********************
+*****************************************/
 
 .form_field-area {
   position: relative;
@@ -655,8 +655,8 @@ li {
 }
 
 /*****************************************
-	*************** BOTÕES *******************
-	*****************************************/
+*************** BOTÕES *******************
+*****************************************/
 
 .btn {
   position: relative;
@@ -782,8 +782,8 @@ li {
 }
 
 /*****************************************
-	************** AUXILIARES **************** 
-	*****************************************/
+************** AUXILIARES **************** 
+*****************************************/
 
 /*EXIBIR / OCULTAR*/
 
@@ -1266,8 +1266,8 @@ li {
 }
 
 /*****************************************
-	************ IFRAME PADRÃO  **************
-	*****************************************/
+************ IFRAME PADRÃO  **************
+*****************************************/
 
 .iframe-lightbox {
   height: 100vh;
@@ -1332,8 +1332,8 @@ li {
 }
 
 /*****************************************
-	************ GALERIA PADRÃO  *************
-	*****************************************/
+************ GALERIA PADRÃO  *************
+*****************************************/
 
 .img-lightbox {
   height: 100vh;
@@ -1449,8 +1449,8 @@ li {
 }
 
 /*****************************************
-	*********** CARROSSEL PADRÃO  ************
-	*****************************************/
+*********** CARROSSEL PADRÃO  ************
+*****************************************/
 
 .theme-carousel_dots {
   display: flex;
@@ -1529,13 +1529,13 @@ li {
 }
 
 /*****************************************
-	**************** NAVBAR ****************** 
-	*****************************************/
+**************** NAVBAR ****************** 
+*****************************************/
 
 /* .nav {
-		background-color: #f8f5f6;
-		padding: 8px 0;
-	} */
+    background-color: #f8f5f6;
+    padding: 8px 0;
+} */
 
 .nav {
   position: absolute;
@@ -1794,8 +1794,8 @@ li {
 }
 
 /*****************************************
-	************ HERO ***************
-	*****************************************/
+************ HERO ***************
+*****************************************/
 
 .hero {
   position: relative;
@@ -2139,8 +2139,8 @@ li {
   }
 
   /* .hero_title {
-		font-size: 7.5vw;
-	} */
+    font-size: 7.5vw;
+} */
 
   .hero_title-icon {
     width: 4vw;
@@ -2175,29 +2175,29 @@ li {
 }
 
 /* @keyframes progressiveGrow {
-		0% {
-			visibility: hidden;
-			opacity: .4;
-			transform: scale(1.1);
-		}
-		50% {
-			opacity: 1;
-		}
-		100% {
-			visibility: visible;
-			opacity: 1;
-			transform: scale(1);
-		}
-	} */
+	0% {
+		visibility: hidden;
+		opacity: .4;
+		transform: scale(1.1);
+	}
+	50% {
+		opacity: 1;
+	}
+	100% {
+		visibility: visible;
+		opacity: 1;
+		transform: scale(1);
+	}
+} */
 
 /*****************************************
-	************** VANTAGENS *****************
-	*****************************************/
+************** VANTAGENS *****************
+*****************************************/
 
 /* .benefits{
-		animation: appear .5s ease;
-		animation-timeline: view();
-	} */
+    animation: appear .5s ease;
+    animation-timeline: view();
+} */
 
 .benefits_grid {
   grid-template-columns: 1.01fr 1fr;
@@ -2336,8 +2336,8 @@ li {
 }
 
 /* .benefits_item-active {
-		animation: pictureAppear 3s forwards;
-	} */
+	animation: pictureAppear 3s forwards;
+} */
 
 .benefits_img {
   display: block;
@@ -2532,13 +2532,13 @@ li {
 }
 
 /*****************************************
-	************ DEMO ***************
-	*****************************************/
+************ DEMO ***************
+*****************************************/
 
 .demo_grid {
   grid-template-columns: 1fr;
   /* grid-gap: 70px;
-		margin: 60px 0; */
+    margin: 60px 0; */
 }
 
 .demo_txt-box {
@@ -2593,8 +2593,8 @@ li {
 }
 
 /*****************************************
-	************ PORTFOLIO ***************
-	*****************************************/
+************ PORTFOLIO ***************
+*****************************************/
 
 .portfolio {
   background-color: var(--secondary-light-background);
@@ -2649,6 +2649,7 @@ li {
   max-width: 380px;
   border-radius: 12px;
   transition: 0.8s ease;
+  transform: scale(1.02);
 }
 
 .media_overlay {
@@ -2743,8 +2744,8 @@ li {
 }
 
 /*****************************************
-	************* PARCEIROS ****************
-	*****************************************/
+************* PARCEIROS ****************
+*****************************************/
 
 .partners {
   background-color: var(--secondary-light-background);
@@ -2765,8 +2766,8 @@ li {
   max-width: 140px;
 }
 /*****************************************
-	************* DEPOIMENTOS ****************
-	*****************************************/
+************* DEPOIMENTOS ****************
+*****************************************/
 .testimony {
   background-color: var(--primary-color-dark);
 }
@@ -2874,15 +2875,15 @@ li {
   line-height: 1.6;
   margin: 5px 0 15px;
   /* display: -webkit-box;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		-webkit-line-clamp: 5; */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 5; */
 }
 
 /* .testimony_txt:hover{
-		display: inline;
-	} */
+    display: inline;
+} */
 
 .testimony_txt-sm {
   font-size: 16px;
@@ -2937,26 +2938,26 @@ li {
 
 @media (min-width: 993px) {
   /* .testimony_card:hover {
-		 background-color: var(--primary-color-lighter);
-	} */
+     background-color: var(--primary-color-lighter);
+} */
 
   /* .testimony_card:hover .testimony_quotes-icon,
-	.testimony_card:hover .testimony_cta,
-	.testimony_card:hover .testimony_cta-icon {
-		 fill: var(--primary-color-light);
-		 color: var(--primary-color-light);
-	}
-		 
-	.testimony_card:hover .testimony_txt,
-	.testimony_card:hover .testimony_client,
-	.testimony_card:hover .testimony_role,
-	.testimony_card:hover .testimony_company {
-		 color: var(--white);
-	}
-		 
-	.testimony_card:hover .testimony_role {
-		 border-color: var(--secondary-color);
-	} */
+.testimony_card:hover .testimony_cta,
+.testimony_card:hover .testimony_cta-icon {
+     fill: var(--primary-color-light);
+     color: var(--primary-color-light);
+}
+	 
+.testimony_card:hover .testimony_txt,
+.testimony_card:hover .testimony_client,
+.testimony_card:hover .testimony_role,
+.testimony_card:hover .testimony_company {
+     color: var(--white);
+}
+	 
+.testimony_card:hover .testimony_role {
+     border-color: var(--secondary-color);
+} */
 }
 @media (max-width: 1456px) {
   .testimony_txt {
@@ -2999,8 +3000,8 @@ li {
 }
 
 /*****************************************
-	************ PROCESSO ***************
-	*****************************************/
+************ PROCESSO ***************
+*****************************************/
 
 .process_grid {
   grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -3070,8 +3071,8 @@ li {
   }
 }
 /*****************************************
-	************ WHATSAPP FIXO ***************
-	*****************************************/
+************ WHATSAPP FIXO ***************
+*****************************************/
 
 .fixed-whatsapp {
   bottom: 16px;
@@ -3129,35 +3130,35 @@ li {
 }
 
 /*****************************************
-	**************** SOBRE *******************
-	*****************************************/
+**************** SOBRE *******************
+*****************************************/
 /* .about_box {
-		gap: 80px;
-	}
-	
-	.about_txt_area{
-		width: 50%;
-	}
-	.about_img-area{
-		width: 40%;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-	}
-	.about_title{
-		color: var(--primary-color-dark);
-		
-	}
-	
-	
-	.about_txt{
-		padding: 8px 0;
-		
-	} */
+    gap: 80px;
+}
+
+.about_txt_area{
+    width: 50%;
+}
+.about_img-area{
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.about_title{
+    color: var(--primary-color-dark);
+    
+}
+
+
+.about_txt{
+    padding: 8px 0;
+    
+} */
 
 /*****************************************
-	**************** SOBRE *******************
-	*****************************************/
+**************** SOBRE *******************
+*****************************************/
 
 .about {
   background-color: var(--secondary-light-background);
@@ -3283,8 +3284,8 @@ li {
 }
 
 /*****************************************
-	**************** MODAL *******************
-	*****************************************/
+**************** MODAL *******************
+*****************************************/
 
 .modal {
   vertical-align: middle;
@@ -3411,8 +3412,8 @@ li {
 }
 
 /*****************************************
-	***************** LGPD *******************
-	*****************************************/
+***************** LGPD *******************
+*****************************************/
 
 .warning {
   left: 0;
@@ -3510,8 +3511,8 @@ li {
 }
 
 /*****************************************
-	*************** FOOTER *******************
-	*****************************************/
+*************** FOOTER *******************
+*****************************************/
 
 .footer {
   background-color: var(--primary-color-dark);
