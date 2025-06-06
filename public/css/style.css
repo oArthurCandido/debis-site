@@ -3550,7 +3550,9 @@ li {
 
 .footer_author-logo {
   width: 55px;
+  height: 30px;
   margin: 0 0 -1px 5px;
+  fill: var(--white);
 }
 
 @media (min-width: 993px) {
